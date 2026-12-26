@@ -1,12 +1,30 @@
 window.CHANGELOG = {
 
-  '20261120-061400': {
+  '20261226-205149': {
+    changes: [
+      { tag: 'update', text: 'Auto Call now waits for you after a win (Pause on Win is on by default) — press ▶ to carry on. Turn it off in Auto Call settings to carry on after 5 seconds', editions: 'full' },
+      { tag: 'fix', text: 'Auto Call no longer drops an unconfirmed win without telling you: it now shows "Win missed"', editions: 'full' },
+      { tag: 'update', text: 'The win celebration is shorter and sits above the winning card instead of covering it', editions: 'full' },
+      { tag: 'fix', text: 'Long call words no longer make the board jump', editions: 'full' },
+      { tag: 'update', text: 'Bigger buttons under the board on tall phones, and the Player Cards button is now called Select Cards', editions: 'full' },
+      { tag: 'update', text: 'The small ? hints hide themselves after two games. Tap Keep hints to leave them on, or bring them back any time: tap i → Show feature hints', editions: 'all' },
+      { tag: 'update', text: 'Check Card opens at the top of the screen with bigger buttons and the players\' initials, so the keyboard no longer pushes the board away. Type the card number and press Enter to check it', editions: 'full' },
+      { tag: 'update', text: 'The Next button turns grey and fills back up while it is waiting, so you can see when it is ready to tap', editions: 'full' },
+      { tag: 'fix', text: 'Quick Pick 3 now always picks three cards with no numbers in common', editions: 'free' }
+    ]
+  },
+
+  '20261226-135129': {
     changes: [
       { tag: 'new', text: 'TV screen — show a big bingo board on a TV for the room: the called numbers, the call words, the last numbers, "Eyes down", the winning card and the between-games screen. Settings ⚙ → 📺 TV screen', editions: 'full' },
       { tag: 'new', text: 'Plug in a TV with an HDMI or USB-C cable and the board shows on the TV while you keep calling on your phone. Choose whether the voice and ding play on the TV or the phone', editions: 'full' },
       { tag: 'new', text: 'Smart TV — no cable needed: open bingotv.thecrazycat.com in the TV\'s web browser and enter the code it shows in ⚙ → 📺 TV screen → Smart TV', editions: 'full' },
       { tag: 'new', text: 'Big Screen mode — a full-screen board with Next, Undo and Check buttons, for Chromecast, Smart View or screen mirroring', editions: 'full' },
       { tag: 'new', text: 'Choose what the TV shows: call words, last numbers, near-win line, your venue name, the prize, a clock, a "Get BingoNingo" QR code and an optional countdown between games', editions: 'full' },
+      { tag: 'new', text: 'Do Not Disturb while on TV — optional and recommended: stops notifications crackling the sound or popping up on the TV, and turns itself off when you disconnect', editions: 'full' },
+      { tag: 'fix', text: 'Printed cards: the two cards in a pair no longer share any numbers (the 3×4 layout often did)', editions: 'full' },
+      { tag: 'fix', text: 'Printed QR backs now line up with the usual "flip on long edge" printer setting. The setting to use is on the print page, on the back pages and in the file name', editions: 'full' },
+      { tag: 'fix', text: 'Quick Pick 3 now always picks three cards with no numbers in common', editions: 'full' },
       { tag: 'fix', text: 'Pressing Next while the caller was still speaking no longer skips saying the new number', editions: 'full' },
       { tag: 'fix', text: 'Usage statistics now follow your ad privacy choices (change them any time in Ad preferences)', editions: 'all' }
     ]

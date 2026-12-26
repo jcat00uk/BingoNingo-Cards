@@ -16,7 +16,7 @@ window.helpContent = {
      ============================================================ */
 
   caller_player_cards: {
-    title: 'Player Cards',
+    title: 'Select Cards',
     body: [
       'Opens the <strong>Select Cards</strong> panel where you can load player cards into AutoCheck.',
       'Use the <strong>Player codes</strong> section to add players by their share code (e.g. K4T-2BXQ). Tap <strong>+ Add</strong> or scan their QR code with the camera button. Their cards are automatically selected and locked.',
@@ -43,7 +43,7 @@ window.helpContent = {
       'AutoCheck automatically checks all loaded player cards against every number that is called.',
       'When a winning pattern is detected — a line, two lines, or full house — the matching numbers highlight yellow on the bingo grid, and the win is announced (or queued for confirmation).',
       'AutoCheck is <strong>locked once a game starts</strong> — it cannot be toggled mid-game.',
-      'Requires player cards to be loaded via the <strong>Player Cards</strong> button before starting.'
+      'Requires player cards to be loaded via the <strong>Select Cards</strong> button before starting.'
     ],
     image: 'autocheck-flow.png'
   },
@@ -121,7 +121,7 @@ window.helpContent = {
       'Choose your speed in the <strong>Speed</strong> row that appears below the toggle, or use <strong>⏪ / ⏩</strong> during a game.'
     ],
     list: [
-      '<strong>Win detected</strong> — auto pauses and the button shows <strong>Win!</strong> with a 5-second amber countdown. If nobody calls bingo in that time, auto resumes. Press the button or tap <strong>Confirm Win</strong> to take over manually — auto will not resume until you press <strong>▶</strong>.',
+      '<strong>Win detected</strong> — auto pauses and the button shows <strong>Win!</strong> with a 5-second amber countdown. Auto Call then waits: check the card with <strong>Confirm Win</strong> and press <strong>▶</strong> to carry on. With <strong>Pause on Win</strong> off in settings, it carries on by itself after the countdown, and a win that isn’t confirmed before the next number shows as missed.',
       '<strong>Undo</strong> — pressing ↩ pauses auto. Press <strong>▶</strong> to resume when ready.',
       '<strong>Confirm Win pending</strong> — <strong>▶</strong> is blocked while the Confirm Win button is active. Tap Confirm Win first, then resume.',
       'Auto Call can be toggled on or off at any time, including mid-game. Your speed preference is saved between sessions.'
@@ -312,9 +312,9 @@ caller_start: {
       'Controls how cards are arranged across the printed pages.',
     ],
     list: [
-      '<strong>Random with Share Codes</strong> — cards are paired randomly, each pair sharing as few numbers as possible. A share code is printed above each pair. Recommended for events where players will use the BingoNingo app.',
+      '<strong>Random with Share Codes</strong> — cards are paired randomly, and the two cards in a pair have no numbers in common. A share code is printed above each pair. Recommended for events where players will use the BingoNingo app.',
       '<strong>Random</strong> — cards in random order with no grouping or share codes. Good for purely physical play.',
-      '<strong>Sequential</strong> — cards printed in numeric order (Card 1, Card 2, …). Choose a page range to print a subset.'
+      '<strong>Sequential</strong> — cards printed in numeric order (Card 1, Card 2, …). Choose a page range to print a subset. Cards are not paired, so cards next to each other can share numbers.'
     ],
 	image: 'print-card-order.png'
   },
@@ -333,7 +333,8 @@ caller_start: {
     title: 'Add QR Rear Page (Duplex)',
     body: [
       'When enabled, a <strong>rear page</strong> is added after every card sheet in the PDF — designed for duplex (double-sided) printing.',
-      'Each cell on the rear page contains a QR code and card number, precisely aligned so after a standard long-edge flip, each QR lands directly behind its card.',
+      'Each cell on the rear page contains a QR code and card number, lined up so each QR lands directly behind its card.',
+      'Set <strong>Printer flips on</strong> to match the double-sided setting on your printer. Most printers use <strong>long edge</strong>. The back pages can look upside down in the PDF; that is correct. If the QR codes print upside down or behind the wrong cards, choose the other edge.',
       'Players or the caller can scan the QR code to instantly load that card in the BingoNingo app.',
       'In <strong>Random with Share Codes</strong> mode, a group QR badge also appears in the gutter between each pair of cards — scanning it loads both cards at once.'
     ]
@@ -387,10 +388,12 @@ caller_start: {
       'Ways to connect (the ones your device supports are listed):'
     ],
     list: [
-      '<strong>HDMI / USB-C screen</strong>: plug the phone into the TV. Choose whether sound plays on the TV or the phone.',
-      '<strong>Big Screen mode</strong>: a full-screen board on the phone itself, for Chromecast, Smart View or screen mirroring.',
+      '<strong>Do Not Disturb while on TV</strong> (recommended): stops notifications crackling the sound or popping up on the TV. It turns on when the board is on the TV and off again when you disconnect or leave Big Screen mode. The first time, Android opens a settings page: switch on access for BingoNingo, then come back. Your own Do Not Disturb is never turned off.',
+      '<strong>HDMI / USB-C</strong>: plug the phone into the TV. Choose whether sound plays on the TV or the phone, and whether to ask first or always show the board.',
+      '<strong>Chromecast / mirroring</strong>: Big Screen mode is a full-screen board on the phone itself, for Chromecast, Smart View or screen mirroring.',
       '<strong>Smart TV</strong>: open <strong>bingotv.thecrazycat.com</strong> in the TV\'s web browser and type the code it shows into the box. Sound plays on the phone. The TV reconnects by itself if the connection drops.',
-      '<strong>On screen</strong> switches: choose what the TV shows. Venue and prize show your own text; left blank they show BingoNingo and "Everyone\'s a winner!".'
+      '<strong>What shows on the TV</strong>: a switch for each part of the board.',
+      '<strong>Event details</strong>: the venue, the prize and a countdown between games. Venue and prize show your own text; left blank they show BingoNingo and "Everyone\'s a winner!".'
     ]
   },
 

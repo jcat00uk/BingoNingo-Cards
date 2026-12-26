@@ -13,7 +13,6 @@
 
     • Change an app's name / description / links ...... search:  EDIT APP CARD
     • Add a BRAND NEW app to the grid ................ search:  ADD A NEW APP
-    • Add a "Latest updates" entry ................... search:  EDIT UPDATES
     • Change your contact email ..................... search:  EDIT CONTACT
     • Change the studio "About" text ................ search:  EDIT ABOUT
     • Swap the placeholder "C" logo ................. search:  EDIT LOGO
@@ -143,131 +142,6 @@
 @media (prefers-reduced-motion: reduce) {
   .scn.fresh, .pop, .tap { animation: none !important; }
 }
-  /* BingoNingo screens (hero demo). Colours sampled from the web build: style.css + playercard.css. */
-  .bnz .scr { background: #121212; color: #eeeeee; font-family: Arial, Helvetica, sans-serif; }
-  .bnz .sbar { color: #eeeeee; }
-  .bnz .pb * { box-sizing: border-box; }
-  .bnz .bn { height: 100%; display: flex; flex-direction: column; gap: 7px; padding: 6px 8px 8px; position: relative; }
-  .bnz .bn-top { display: flex; align-items: center; gap: 6px; height: 26px; flex: none; }
-  .bnz .bi { width: 22px; height: 22px; border-radius: 6px; background: #2a2a2a; border: 1px solid #444444; flex: none; display: grid; place-items: center; font: bold 11px Arial; color: #eeeeee; }
-  .bnz .bi.r { border-radius: 50%; }
-  .bnz .bi.g { border-color: #22a355; background: transparent; }
-  .bnz .logo { font: bold 15px Arial; color: #ff4d4d; text-shadow: 0 0 8px rgba(255,60,60,.7); }
-  .bnz .lingo { margin-left: auto; font-size: 10px; color: #ff6666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
-  .bnz .bn-row { display: flex; align-items: center; gap: 5px; flex: none; }
-  .bnz .cb { position: relative; flex: 1; height: 32px; border-radius: 5px; background: #2a2a2a; color: #888888; font-size: 9px; line-height: 1.1; display: grid; place-items: center; text-align: center; border: 0; padding: 0; overflow: hidden; }
-  .bnz .cb.lit { background: #444444; color: #eeeeee; }
-  .bnz .cb.red { background: #cc0000; color: #ffffff; }
-  .bnz .ball { width: 44px; height: 44px; border-radius: 50%; background: #ffcc00; color: #cc0000; font: bold 21px Arial; display: grid; place-items: center; box-shadow: 0 0 12px rgba(255,204,0,.55); flex: none; }
-  .bnz .strip { height: 26px; background: #2a2a2a; border-radius: 3px; display: flex; align-items: center; justify-content: flex-end; gap: 3px; padding: 0 4px; overflow: hidden; flex: none; }
-  .bnz .strip span { width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; font: bold 8px Arial; background: #333333; flex: none; }
-  .bnz .strip span.last { background: #3d9df5; color: #ffffff; }
-  .bnz .board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; padding: 0 2px; flex: none; }
-  .bnz .bc { height: 25px; border-radius: 50%; display: grid; place-items: center; font: bold 9.5px Arial; background: #333333; color: #eeeeee; }
-  .bnz .bc.e { background: #262626; }
-  .bnz .bc.on { background: #ff6666; color: #ffffff; }
-  .bnz .bc.last { background: #3d9df5; color: #ffffff; }
-  .bnz .bstat { display: flex; justify-content: space-between; font-size: 10px; font-weight: bold; color: #ff6666; padding: 0 2px; flex: none; }
-  .bnz .bstat i { font-style: italic; }
-  .bnz .nextwin { text-align: right; font-size: 9px; color: #ff6666; font-weight: bold; padding-right: 2px; margin-top: -4px; flex: none; }
-  .bnz .foot { display: flex; gap: 5px; align-items: center; margin-top: auto; flex: none; }
-  .bnz .foot .cb { flex: none; width: 56px; height: 36px; }
-  .bnz .foot .cb.undo { width: 28px; background: #444444; color: #eeeeee; font-size: 12px; }
-  .bnz .foot .next { flex: 1; width: auto; font-size: 12px; background: #5a0000; color: #aa7777; }
-  .bnz .foot .next.go { background: #cc0000; color: #ffffff; box-shadow: 0 0 10px rgba(255,0,0,.5); }
-  .bnz .foot .cw.go { background: #1e3d27; color: #b8ffd0; box-shadow: 0 0 0 1px #44dd77, 0 0 12px rgba(68,221,119,.6); animation: bnGlow 1s ease-in-out infinite alternate; }
-  @keyframes bnGlow { to { box-shadow: 0 0 0 1px #44dd77, 0 0 20px rgba(68,221,119,.9); } }
-
-  /* sheets and dialogs */
-  .bnz .dim { position: absolute; inset: 0; background: rgba(0,0,0,.62); padding: 18px 8px 8px; z-index: 5; display: flex; flex-direction: column; }
-  .bnz .sheet { background: #1e1e1e; border: 1px solid #444444; border-radius: 10px; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; font-size: 9px; }
-  .bnz .sheet h4 { margin: 0; text-align: center; font: bold 14px Arial; }
-  .bnz .sub { text-align: center; font-size: 8.5px; color: #aaaaaa; margin-top: -4px; }
-  .bnz .sub.red { color: #ff6666; font-weight: bold; font-size: 10px; }
-  .bnz .pill-row { display: flex; gap: 5px; justify-content: center; }
-  .bnz .pill { position: relative; overflow: hidden; background: #444444; border-radius: 4px; padding: 4px 8px; font-size: 8.5px; }
-  .bnz .pill.dis { color: #888888; }
-  .bnz .panel { background: #2a2a2a; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
-  .bnz .ph { text-align: center; font-weight: bold; color: #bbbbbb; font-size: 8px; letter-spacing: 1px; }
-  .bnz .opt { display: flex; justify-content: space-between; align-items: center; }
-  .bnz .tg { width: 26px; height: 14px; border-radius: 7px; background: #555555; position: relative; transition: background .2s; }
-  .bnz .tg::after { content: ''; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #bbbbbb; transition: left .2s; }
-  .bnz .tg.on { background: #22a355; }
-  .bnz .tg.on::after { left: 14px; background: #ffffff; }
-  .bnz .ac1 { display: flex; gap: 7px; font-size: 8px; color: #bbbbbb; }
-  .bnz .codein { display: flex; gap: 4px; align-items: center; }
-  .bnz .inp { flex: 1; min-height: 22px; background: #1a1a1a; border: 1px solid #555555; border-radius: 4px; padding: 5px; font: bold 9px monospace; color: #eeeeee; }
-  .bnz .inp.ini { flex: none; width: 34px; text-align: center; border-color: #dddddd; }
-  .bnz .inp.ph0 { color: #666666; }
-  .bnz .plus { position: relative; overflow: hidden; width: 22px; height: 22px; border-radius: 4px; background: #22a355; color: #ffffff; display: grid; place-items: center; font-weight: bold; font-size: 12px; flex: none; }
-  .bnz .coderow { display: flex; gap: 4px; align-items: center; font: bold 8px monospace; background: #1a1a1a; border-radius: 4px; padding: 4px; }
-  .bnz .coderow u { text-decoration: underline; }
-  .bnz .coderow b { background: #22a355; border-radius: 3px; padding: 1px 3px; font-weight: bold; }
-  .bnz .cardrow { background: #333333; border-radius: 3px; text-align: center; padding: 5px; font: bold 10px Arial; color: #dddddd; }
-  .bnz .cardrow.sel { background: #44aa44; border: 1px solid #99ee99; color: #ffffff; padding: 4px; }
-  .bnz .toast { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 190px; background: #22a355; color: #ffffff; font-size: 9px; border-radius: 9px; padding: 7px 10px; text-align: center; z-index: 8; }
-  .bnz .dlg { margin: auto 6px; background: #1e1e1e; border: 1px solid #444444; border-radius: 10px; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 9px; }
-  .bnz .dlg h4 { margin: 0 0 2px; font: bold 13px Arial; }
-  .bnz .dlg .warn { border: 1px solid #883333; background: #2a1414; color: #ff7777; border-radius: 6px; padding: 7px; font-size: 8px; }
-  .bnz .dlg .kv { display: flex; justify-content: space-between; align-items: center; background: #2a2a2a; border-radius: 5px; padding: 7px; }
-  .bnz .dlg .kv em { font-style: normal; font-size: 8px; border-radius: 99px; padding: 1px 7px; background: #1e3d27; color: #77ee99; border: 1px solid #22a355; }
-  .bnz .dlg .acts { display: flex; gap: 6px; margin-top: 4px; }
-  .bnz .dlg .acts span { position: relative; overflow: hidden; flex: 1; text-align: center; padding: 8px; border-radius: 6px; border: 1px solid #555555; }
-  .bnz .dlg .acts .go { background: #22a355; border-color: #22a355; color: #ffffff; }
-  .bnz .vbtn { position: relative; overflow: hidden; align-self: center; background: #2a2a2a; border: 1px solid #ff6666; border-radius: 4px; padding: 5px 14px; font: bold 10px Arial; color: #ff6666; }
-  .bnz .vbtn.ok { background: #22a355; border-color: #66dd88; color: #ffffff; }
-  .bnz .vhead { display: flex; justify-content: space-between; font-size: 9px; font-weight: bold; }
-  .bnz .vhead em { font-style: normal; border: 1px solid #ff6666; color: #ff6666; border-radius: 3px; padding: 0 4px; font-size: 8px; }
-  .bnz .vgrid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; }
-  .bnz .vgrid span { height: 14px; display: grid; place-items: center; font: bold 7.5px Arial; border-radius: 2px; color: #777777; }
-  .bnz .vgrid span.y { background: #ffcc00; color: #222222; }
-  .bnz .vgrid span.lc { outline: 2px solid #3d9df5; }
-  .bnz .vstat { display: flex; justify-content: space-between; font-size: 8px; color: #aaaaaa; }
-  .bnz .vstat b { color: #ff6666; font-weight: normal; }
-  .bnz .bigbtn { position: relative; overflow: hidden; background: #ff6666; color: #ffffff; text-align: center; border-radius: 6px; padding: 9px; font-size: 10px; }
-
-  /* win overlays */
-  .bnz .win { position: absolute; inset: 0; z-index: 6; background: rgba(0,0,0,.62); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; overflow: hidden; }
-  .bnz .win .big { font: 900 42px/0.95 Arial; color: #ffcc00; text-shadow: 0 0 14px rgba(255,140,0,.9); }
-  .bnz .win .cd { font: 900 22px Arial; color: #ffcc00; text-shadow: 0 0 10px rgba(255,140,0,.8); }
-  .bnz .win .mini { margin-top: 8px; background: #2a2a2a; border: 1px solid #555555; border-radius: 6px; padding: 6px 12px; font-size: 9px; }
-  .bnz .win .okb { position: relative; overflow: hidden; margin-top: 6px; background: #444444; border-radius: 4px; padding: 4px 18px; font-size: 9px; }
-  .bnz .confetti i { position: absolute; top: -12px; width: 6px; height: 10px; animation: bnFall 2.6s linear infinite; }
-  @keyframes bnFall { to { transform: translateY(640px) rotate(540deg); } }
-
-  /* player */
-  .bnz .pbtn { position: relative; overflow: hidden; width: 50px; height: 34px; border-radius: 5px; background: #2a2a2a; color: #666666; font-size: 9px; line-height: 1.1; display: grid; place-items: center; text-align: center; flex: none; }
-  .bnz .pbtn.lit { background: #444444; color: #eeeeee; }
-  .bnz .pbtn.ng { margin-left: auto; }
-  .bnz .pbtn.ng.lit { box-shadow: 0 0 0 2px #cc3333; }
-  .bnz .steps { margin: 18px 10px 0; background: #1a1a1a; border: 1px solid #333333; border-radius: 8px; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 10px; color: #bbbbbb; }
-  .bnz .steps b { color: #777777; font-weight: normal; margin-right: 8px; }
-  .bnz .pcard { background: linear-gradient(160deg, #2a2a2a, #1a1a1a); border: 1px dashed #444444; border-radius: 7px; padding: 5px 5px 6px; position: relative; flex: none; }
-  .bnz .pcard h5 { margin: 0; display: flex; gap: 30px; font: bold 11.5px Arial; color: #ff6666; padding: 0 2px 4px; }
-  .bnz .pgrid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border-top: 1px solid #3a3a3a; border-left: 1px solid #3a3a3a; }
-  .bnz .pc { position: relative; height: 27px; display: grid; place-items: center; font: bold 11.5px Arial; color: #eeeeee; background: #222222; border: 0; border-right: 1px solid #3a3a3a; border-bottom: 1px solid #3a3a3a; padding: 0; overflow: visible; }
-  .bnz .pc.d { background: #ff4d4d; color: #ffffff; border-radius: 4px; }
-  .bnz .pc.due { z-index: 2; box-shadow: inset 0 0 0 2px #ffcc00; animation: bnDue .8s ease-in-out infinite alternate; }
-  @keyframes bnDue { to { box-shadow: inset 0 0 0 2px #ffcc00, 0 0 10px 2px rgba(255,204,0,.7); } }
-  .bnz .pc .tap { z-index: 3; }
-  .bnz .bingo { position: absolute; left: 0; right: 0; top: 74px; z-index: 6; text-align: center; font: 900 38px Arial; transform: rotate(-6deg); animation: bnFlash .6s steps(4) infinite; pointer-events: none; }
-  @keyframes bnFlash {
-    0% { color: limegreen; text-shadow: 0 0 10px limegreen, 0 0 20px limegreen; }
-    25% { color: cyan; text-shadow: 0 0 10px cyan, 0 0 20px cyan; }
-    50% { color: yellow; text-shadow: 0 0 10px yellow, 0 0 20px yellow; }
-    75% { color: magenta; text-shadow: 0 0 10px magenta, 0 0 20px magenta; }
-  }
-  .bnz .qp { display: flex; gap: 8px; justify-content: center; }
-  .bnz .qp span { position: relative; overflow: hidden; width: 24px; height: 24px; border-radius: 50%; background: #333333; display: grid; place-items: center; }
-  .bnz .qp span.on { background: #555555; box-shadow: 0 0 0 1px #ffffff; }
-  .bnz .qr { width: 126px; height: 126px; background: #ffffff; border-radius: 6px; padding: 9px; display: grid; grid-template-columns: repeat(21, 1fr); align-self: center; }
-  .bnz .qr i { display: block; }
-  .bnz .qr i.k { background: #000000; }
-  .bnz .code { align-self: center; background: #111111; border-radius: 4px; padding: 5px 10px; font: bold 11px monospace; letter-spacing: 1px; }
-  @media (prefers-reduced-motion: reduce) {
-    .bnz .confetti i, .bnz .pc.due, .bnz .foot .cw.go, .bnz .bingo { animation: none !important; }
-    .bnz .bingo { color: limegreen; }
-  }
   /* QuizBlitz screens (from thecrazycat/QuizBlitz), scoped to .qbz */
   .qbz .scr {
     color-scheme: dark;
@@ -568,8 +442,8 @@
   .qbz .flagb { font-size: 10px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--bd); background: var(--card); }
   .qbz .hb-home { font-size: 10px; font-weight: 800; color: var(--tx2); border: 1px solid var(--bd); padding: 2px 8px; border-radius: 8px; }
 
-  /* ============ PLAYTHROUGHS (hero BingoNingo demo + QuizBlitz section) ============ */
-  .bnz, .qbz {
+  /* ============ PLAYTHROUGH (QuizBlitz section) ============ */
+  .qbz {
     --demo-accent: var(--accent);
     --demo-focus: var(--accent-2);
     --demo-panel: var(--surface-hi);
@@ -579,25 +453,17 @@
     --demo-muted: var(--text-mute);
     --demo-screen-bg: #121212;
   }
-  .bnz .ctl-btn:not(.sec), .qbz .ctl-btn:not(.sec), .bnz .again, .qbz .again, .bnz .persp button[aria-pressed="true"], .qbz .persp button[aria-pressed="true"] { color: var(--accent-ink); }
-  .bnz .chap.on, .qbz .chap.on { color: var(--text); }
-  .bnz .chap-now b, .qbz .chap-now b { font-family: var(--font-display); }
-  .bnz .chap-now span b, .qbz .chap-now span b { display: inline; font-size: inherit; text-transform: none; letter-spacing: 0; color: var(--accent-2); }
-  .bnz .ph-lbl, .qbz .ph-lbl { font-family: var(--font-display); font-weight: 600; }
+  .qbz .ctl-btn:not(.sec), .qbz .again, .qbz .persp button[aria-pressed="true"] { color: var(--accent-ink); }
+  .qbz .chap.on { color: var(--text); }
+  .qbz .chap-now b { font-family: var(--font-display); }
+  .qbz .chap-now span b { display: inline; font-size: inherit; text-transform: none; letter-spacing: 0; color: var(--accent-2); }
+  .qbz .ph-lbl { font-family: var(--font-display); font-weight: 600; }
 
-  /* hero: give the demo more room than the old screenshot card */
-  .hero-grid.has-demo { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 44px; }
-  .hero-grid.has-demo h1 .pop { white-space: normal; }
-  .hero-visual.has-demo .spotlight { gap: 14px; }
-  .bnz .stage { margin-top: 2px; }
-  .bnz .ctl { margin-top: 0; padding: 8px 12px; }
-  .bnz .chap-now { min-height: 0; padding: 12px 14px; }
-  .bnz .chap-now span { font-size: 14.5px; }
-  .bnz .chaps { margin-top: 0; }
-  @media (max-width: 940px) {
-    .hero-grid.has-demo { grid-template-columns: minmax(0, 1fr); }
-    .hero-visual.has-demo { height: auto; max-width: none; }
-  }
+  /* hero: one column, short, so the app grid sits near the top */
+  .hero.compact { padding: clamp(48px, 7vw, 80px) 0 20px; }
+  .hero-grid.solo { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid.solo .hero-lead { max-width: 640px; }
+  .hero-grid.solo .hero-stats { margin-top: 36px; }
 
   /* QuizBlitz section */
   .qb-demo { padding: 40px 0 110px; }
@@ -608,7 +474,7 @@
   .qb-demo .more:hover { text-decoration: underline; }
   .qbz .stage-wrap { background: linear-gradient(165deg, var(--surface-2), var(--surface)); border: 1px solid var(--line-hi); border-radius: 24px; padding: 20px; }
   /* the stage clips overflow: keep the phone shadow tight so it doesn't show as a dark box */
-  .bnz .phone, .qbz .phone { box-shadow: 0 10px 18px -10px rgba(0,0,0,.7); }
+  .qbz .phone { box-shadow: 0 10px 18px -10px rgba(0,0,0,.7); }
 </style>
 </head>
 <body>
@@ -626,7 +492,7 @@
     </a>
     <div class="nav-links">
       <a href="#apps">Apps</a>
-      <a href="#updates">Updates</a>
+      <a href="#quizblitz-demo">Watch QuizBlitz</a>
       <a href="#about">Studio</a>
     </div>
     <a class="btn btn-primary" href="#apps">
@@ -639,56 +505,21 @@
 <a id="top"></a>
 
 <!-- ============ HERO ============ -->
-<header class="hero">
+<header class="hero compact">
   <div class="wrap">
-    <div class="hero-grid has-demo">
+    <div class="hero-grid solo">
       <div class="hero-copy">
         <span class="eyebrow">Indie app studio</span>
         <h1>Tiny apps with <span class="pop">big personality.</span></h1>
         <p class="hero-lead">TheCrazyCat builds playful, genuinely useful Android apps — the kind that do one thing brilliantly and don't get in your way. Here's what we're making.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#apps">Browse the apps</a>
-          <a class="btn btn-ghost" href="https://bingoningo.thecrazycat.com/game/" target="_blank" rel="noopener">Play BingoNingo Cards in browser</a>
+          <a class="btn btn-ghost" href="#about">About the studio</a>
         </div>
         <div class="hero-stats">
           <div class="stat"><b>5</b><span>live on Google Play</span></div>
           <div class="stat"><b>1</b><span>web app</span></div>
           <div class="stat"><b>UK</b><span>indie made</span></div>
-        </div>
-      </div>
-      <div class="hero-visual has-demo">
-        <div class="spotlight bnz" data-demo="bn">
-          <span class="spot-tag"><span class="dot"></span>Flagship · Live now · Watch a game</span>
-          <div class="persp" data-r="persp" role="group" aria-label="Whose phone"></div>
-          <div class="stage" data-r="stage">
-            <div class="stage-inner" data-r="inner"></div>
-            <div class="end-ov" data-r="end" hidden><button type="button" class="again" data-r="again">↻ Play again</button></div>
-          </div>
-          <div class="chap-now" aria-live="polite"><b data-r="chapname"></b><span data-r="chapcap"></span></div>
-          <div class="ctl">
-            <button type="button" class="ctl-btn" data-r="pp" aria-label="Play">▶</button>
-            <div class="scrub"><input type="range" data-r="scrub" min="0" max="100" step="0.05" value="0" aria-label="Demo position"><div class="ticks" data-r="ticks"></div></div>
-            <span class="time" data-r="time">0:00</span>
-            <button type="button" class="ctl-btn sec" data-r="restart" aria-label="Restart">↺</button>
-          </div>
-          <div class="chaps" data-r="chaps"></div>
-          <div class="spot-row">
-            <span class="ic"><img src="https://play-lh.googleusercontent.com/UR2xQhNVcsN9dnyKk6hRBVv38SL1JI2V43YABy2aH7JxHgKr0X6NkoK6M9IYG1907eIMza325c921pc20AtA3Sc=s128" alt="" /></span>
-            <div>
-              <h3>BingoNingo Bingo Caller</h3>
-              <div class="meta">90-ball UK bingo · Rated 3+ · Free</div>
-            </div>
-          </div>
-          <div class="spot-cta">
-            <a class="app-link solid" href="https://play.google.com/store/apps/details?id=com.jcat.bingoningo.app" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.4 13.9 12 3.6 21.6c-.3-.2-.5-.6-.5-1V3.4c0-.4.2-.8.5-1z" opacity=".85"/><path d="M16.8 9.1 18.9 10c1.2.6 1.2 2.4 0 3l-2.1.9L14 12l2.8-2.9z"/><path d="M3.6 2.4 16.8 9.1 14 12 3.6 2.4z" opacity=".6"/><path d="M3.6 21.6 14 12l2.8 2.9-13.2 6.7z" opacity=".7"/></svg>
-              Google Play
-            </a>
-            <a class="app-link" href="https://bingoningo.thecrazycat.com/game/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3z" fill="currentColor"/></svg>
-              Play in browser
-            </a>
-          </div>
         </div>
       </div>
     </div>
@@ -721,61 +552,23 @@
          ============================================================ -->
     <div class="app-grid">
 
-      <!-- BingoNingo Bingo Caller -->
+      <!-- BingoNingo (Caller + Cards + browser): one card, the full details live on thecrazycat.com/BingoNingo/ -->
       <article class="app-card reveal" data-status="live">
         <div class="app-top">
-          <div class="app-icon"><img src="https://play-lh.googleusercontent.com/UR2xQhNVcsN9dnyKk6hRBVv38SL1JI2V43YABy2aH7JxHgKr0X6NkoK6M9IYG1907eIMza325c921pc20AtA3Sc=s128" alt="BingoNingo Bingo Caller icon" /></div>
+          <div class="app-icon"><img src="https://play-lh.googleusercontent.com/UR2xQhNVcsN9dnyKk6hRBVv38SL1JI2V43YABy2aH7JxHgKr0X6NkoK6M9IYG1907eIMza325c921pc20AtA3Sc=s128" alt="BingoNingo icon" /></div>
           <span class="badge live"><span class="dot"></span>Live</span>
         </div>
-        <h3>BingoNingo Bingo Caller</h3>
-        <p class="desc">A complete 90-ball UK bingo caller. Clear text-to-speech calling, QR card scanning and automatic win checking — one device hosts, players join from their phones.</p>
-        <div class="tags"><span class="tag">Android</span><span class="tag">90-ball bingo</span><span class="tag">TTS caller</span></div>
+        <h3>BingoNingo</h3>
+        <p class="desc">90-ball UK bingo. The Bingo Caller calls the numbers out loud, checks every card for wins and puts the board on your TV. Players use the free Cards app or play in a browser.</p>
+        <div class="tags"><span class="tag">Android</span><span class="tag">Web</span><span class="tag">90-ball bingo</span></div>
         <div class="app-links">
-          <a class="app-link solid" href="https://play.google.com/store/apps/details?id=com.jcat.bingoningo.app" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.4 13.9 12 3.6 21.6c-.3-.2-.5-.6-.5-1V3.4c0-.4.2-.8.5-1z" opacity=".85"/><path d="M16.8 9.1 18.9 10c1.2.6 1.2 2.4 0 3l-2.1.9L14 12l2.8-2.9z"/><path d="M3.6 2.4 16.8 9.1 14 12 3.6 2.4z" opacity=".6"/><path d="M3.6 21.6 14 12l2.8 2.9-13.2 6.7z" opacity=".7"/></svg>
-            Google Play
+          <a class="app-link solid" href="https://thecrazycat.com/BingoNingo/#get">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Get the apps
           </a>
-          <a class="app-link" href="https://bingoningo.thecrazycat.com" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3a14 14 0 010 18 14 14 0 010-18z" stroke="currentColor" stroke-width="1.5"/></svg>
+          <a class="app-link" href="https://thecrazycat.com/BingoNingo/">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" stroke="currentColor" stroke-width="2"/></svg>
             Website
-          </a>
-        </div>
-      </article>
-
-      <!-- BingoNingo Cards -->
-      <article class="app-card reveal" data-status="live">
-        <div class="app-top">
-          <div class="app-icon"><img src="https://play-lh.googleusercontent.com/TZjfbokmMSM2HzSWxxqpQ-yn-4iTu6mIlxAjtIs3F5j8oEjjwbXY48NRIX_u25F3AZ4wrlMznLLLB8_guR8zJrI=s128" alt="BingoNingo Cards icon" /></div>
-          <span class="badge live"><span class="dot"></span>Live</span>
-        </div>
-        <h3>BingoNingo Cards</h3>
-        <p class="desc">Digital 90-ball player cards to replace paper sheets. Every card has a QR code for instant setup — play three at once, or switch to Big Card mode for one large card.</p>
-        <div class="tags"><span class="tag">Android</span><span class="tag">Player cards</span><span class="tag">QR setup</span></div>
-        <div class="app-links">
-          <a class="app-link solid" href="https://play.google.com/store/apps/details?id=com.jcat.bingoningo.app.free" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.4 13.9 12 3.6 21.6c-.3-.2-.5-.6-.5-1V3.4c0-.4.2-.8.5-1z" opacity=".85"/><path d="M16.8 9.1 18.9 10c1.2.6 1.2 2.4 0 3l-2.1.9L14 12l2.8-2.9z"/><path d="M3.6 2.4 16.8 9.1 14 12 3.6 2.4z" opacity=".6"/><path d="M3.6 21.6 14 12l2.8 2.9-13.2 6.7z" opacity=".7"/></svg>
-            Google Play
-          </a>
-          <a class="app-link" href="https://bingoningo.thecrazycat.com" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3a14 14 0 010 18 14 14 0 010-18z" stroke="currentColor" stroke-width="1.5"/></svg>
-            Website
-          </a>
-        </div>
-      </article>
-
-      <!-- BingoNingo Cards Web -->
-      <article class="app-card reveal" data-status="live">
-        <div class="app-top">
-          <div class="app-icon"><img src="https://play-lh.googleusercontent.com/TZjfbokmMSM2HzSWxxqpQ-yn-4iTu6mIlxAjtIs3F5j8oEjjwbXY48NRIX_u25F3AZ4wrlMznLLLB8_guR8zJrI=s128" alt="BingoNingo Cards icon" /></div>
-          <span class="badge web"><span class="dot"></span>Web app</span>
-        </div>
-        <h3>BingoNingo Cards — Web</h3>
-        <p class="desc">The player cards, right in your browser. No install needed — perfect for iPhone, iPad or any device. Hand it to guests and start playing in seconds.</p>
-        <div class="tags"><span class="tag">Browser</span><span class="tag">iOS friendly</span><span class="tag">No install</span></div>
-        <div class="app-links">
-          <a class="app-link solid" href="https://bingoningo.thecrazycat.com/game/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3z" fill="currentColor"/></svg>
-            Play now
           </a>
         </div>
       </article>
@@ -887,138 +680,6 @@
   </div>
 </section>
 
-<!-- ============ UPDATES / DEVLOG ============ -->
-<section class="updates" id="updates">
-  <div class="wrap">
-    <div class="updates-grid">
-      <div class="reveal">
-        <div class="section-head">
-          <span class="eyebrow">What's new</span>
-          <h2 style="font-size:clamp(28px,4vw,40px)">Latest updates</h2>
-        </div>
-        <!-- ============================================================
-             EDIT UPDATES  -  your "What's new" list.
-             To add an entry: copy one <div class="tl-item"> block,
-             paste it at the TOP (newest first), and change the date +
-             heading + text. Use class="tl-item soon" for a greyed-out
-             "coming up" item. These are written by hand - they do not
-             pull from the Play Store automatically.
-             ============================================================ -->
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-date">Oct 2026</div>
-            <h4>QuizBlitz launches on Google Play</h4>
-            <p>Our fifth app is live — the quiz game for friends &amp; family. One phone hosts, everyone else joins from their own phone or browser, and the questions can go up on the TV.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Oct 19, 2026</div>
-            <h4>QuizBlitz · fresh room codes &amp; kick</h4>
-            <p>Hosts can get a new room code from the lobby and remove a player, even mid-game, and they stay out until unblocked. Final Wager bets are now 10–100% of your score, with a proper tie-break.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Oct 14, 2026</div>
-            <h4>QuizBlitz · seasonal themes &amp; share cards</h4>
-            <p>Five new seasonal themes, from Halloween to Pancake Day, plus your result as a picture to send to the group chat. Your stats and settings now come back on a new phone too.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Oct 13, 2026</div>
-            <h4>QuizBlitz · Time attack</h4>
-            <p>A new solo mode with one 60-second clock: a right answer adds a second, a wrong one takes three away.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Oct 12, 2026</div>
-            <h4>QuizBlitz · Daily challenge &amp; Survival</h4>
-            <p>The same questions for everyone each day, and a three-lives mode that gets harder the longer you last.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Oct 8, 2026</div>
-            <h4>QuizBlitz · Big Screen</h4>
-            <p>Put the quiz on the TV: questions and scores on the big screen while everyone answers on their phones.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Sep 9, 2026</div>
-            <h4>My Messages launches on Google Play</h4>
-            <p>Our fourth app is officially live — a notification filter and large-text inbox built for elderly users and the family who look out for them, with instant keyword alerts that can reach a caregiver directly.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Aug 21, 2026</div>
-            <h4>My Messages · smarter widget &amp; badge</h4>
-            <p>Preview your daily digest before it sends, tap the home screen widget to cycle through unread messages, and long-press the floating badge for a quick peek at the latest one.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Aug 20, 2026</div>
-            <h4>My Messages · snooze everything, instantly</h4>
-            <p>Mute every source at once, or go fully silent with one tap — Pro's new "Snooze now" covers even apps you haven't set up.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Aug 19, 2026</div>
-            <h4>My Messages · swipe to manage your inbox</h4>
-            <p>Added swipe-to-archive gestures, per-source snooze, and suggested sources based on the notifications you already get.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Aug 17, 2026</div>
-            <h4>RingReminder launches on Google Play</h4>
-            <p>Our third app is live — a free ringer-monitoring utility that alerts you when your phone is silent, on Do Not Disturb, or too quiet to hear a call, with an optional Pro upgrade.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Aug 17, 2026</div>
-            <h4>My Messages enters Closed Testing</h4>
-            <p>Our fourth app is now in testing on Google Play, ahead of a wider release.</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-date">Aug 4, 2026</div>
-            <h4>RingReminder · in-app "What's new"</h4>
-            <p>Added a changelog screen so updates are easy to track release to release, right inside the app.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="devlog-card reveal">
-        <span class="soon-pill">Devlog</span>
-        <div class="big">Behind the apps — notes from the workshop.</div>
-        <div class="dev-posts">
-          <div class="dev-post">
-            <div class="dev-post-meta"><span class="app-pill">QuizBlitz</span> · Oct 2026</div>
-            <h5>Six hours, then Android pulls the plug</h5>
-            <p>Android 15 stops a foreground service after six hours, and a phone hosting a quiz night is exactly that. QuizBlitz now watches the clock: it stops cleanly between games, and if the cut-off lands mid-game it saves a snapshot so the game picks up where it left off.</p>
-          </div>
-          <div class="dev-post">
-            <div class="dev-post-meta"><span class="app-pill">QuizBlitz</span> · Oct 2026</div>
-            <h5>The backup that forgot every date</h5>
-            <p>Question backups looked fine but quietly turned every date into a pair of numbers, so a restore wiped the cooldowns that stop the same question coming up twice. The fix was one line: read the raw value before it gets converted.</p>
-          </div>
-          <div class="dev-post">
-            <div class="dev-post-meta"><span class="app-pill">QuizBlitz</span> · Oct 2026</div>
-            <h5>Every question checked twice</h5>
-            <p>Before launch the whole question bank went through review in batches: lint checks for jumbled numbers and answers that give themselves away, an AI first pass on the facts, a stronger model for the ones it wasn't sure about, and a human sign-off on every change.</p>
-          </div>
-          <div class="dev-post">
-            <div class="dev-post-meta"><span class="app-pill">My Messages</span> · Sep 2026</div>
-            <h5>The feature that mattered most came last</h5>
-            <p>Everything else — inbox, digest, badge, widget — was in service of one thing: catching a message that actually needs someone's attention. Instant keyword alerts to a caregiver's email, and a check-in that notices when a phone's gone quiet, shipped in the final weeks before launch.</p>
-          </div>
-          <div class="dev-post">
-            <div class="dev-post-meta"><span class="app-pill">My Messages</span> · Aug 2026</div>
-            <h5>Five rounds to get a widget right</h5>
-            <p>The home screen widget used to snap to three fixed sizes, so anything in between wasted space or got cramped. Rebuilt it to read its actual size continuously and lay itself out for whatever shape it's given — took five rounds against real on-device screenshots to get the spacing honest.</p>
-          </div>
-          <div class="dev-post">
-            <div class="dev-post-meta"><span class="app-pill">My Messages</span> · Jul 2026</div>
-            <h5>The gradient that broke the launcher, not the app</h5>
-            <p>A bitmap-based gradient on the floating badge crashed — but not in our logs. It was crashing the phone's launcher trying to inflate a stale resource reference, which only showed up in the launcher's own logcat. Swapped it for layered flat colours instead.</p>
-          </div>
-          <div class="dev-post">
-            <div class="dev-post-meta"><span class="app-pill">My Messages</span> · Jul 2026</div>
-            <h5>Never punish a lapsed subscriber</h5>
-            <p>Pro features now gate at render time only — your chosen colour theme or badge style is never overwritten if a subscription lapses. Resubscribe and everything you picked just comes back, automatically.</p>
-          </div>
-        </div>
-        <a class="btn btn-ghost" href="#apps" style="align-self:flex-start">Browse the apps</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ NEWSLETTER (removed) ============ -->
 
 <!-- ============ ABOUT ============ -->
@@ -1061,7 +722,7 @@
         <h5>Apps</h5>
         <a href="https://play.google.com/store/apps/details?id=com.jcat.bingoningo.app" target="_blank" rel="noopener">BingoNingo Caller</a>
         <a href="https://play.google.com/store/apps/details?id=com.jcat.bingoningo.app.free" target="_blank" rel="noopener">BingoNingo Cards</a>
-        <a href="https://bingoningo.thecrazycat.com/game/" target="_blank" rel="noopener">Play in browser</a>
+        <a href="https://bingoningo.thecrazycat.com/game/" target="_blank" rel="noopener">BingoNingo in browser</a>
         <a href="https://play.google.com/store/apps/details?id=com.jcat.quizblitz" target="_blank" rel="noopener">QuizBlitz</a>
         <a href="https://play.google.com/store/apps/details?id=com.jcat.ringreminder" target="_blank" rel="noopener">RingReminder</a>
         <a href="https://play.google.com/store/apps/details?id=com.jcat.mymessages" target="_blank" rel="noopener">My Messages</a>
@@ -1069,9 +730,8 @@
       <div class="foot-col">
         <h5>Studio</h5>
         <a href="#about">About</a>
-        <a href="#updates">Updates</a>
-        <a href="#updates">Devlog · soon</a>
-        <a href="https://bingoningo.thecrazycat.com" target="_blank" rel="noopener">BingoNingo site</a>
+        <a href="https://thecrazycat.com/BingoNingo/">BingoNingo site</a>
+        <a href="https://thecrazycat.com/QuizBlitz/">QuizBlitz site</a>
       </div>
       <!-- EDIT CONTACT  -  change your email + links here (and in the footer-bottom icons below). -->
       <div class="foot-col">
@@ -1298,176 +958,6 @@ function Demo(root) {
   return api;
 }
 window.appDemos = demos;
-
-  // ---- BingoNingo hero demo: caller phone + Sam's player phone, one game night ----
-  // Screens copied from the web build (Bingocaller.html, playgame.html). Cards 352 / 564 / 1830 are
-  // real cards; calls and lingo come from app.js. Hybrid: it plays itself, but the visitor can daub
-  // a called number on Sam's card, press Next on the caller or press Confirm Win.
-  const BN = (function () {
-    const END = 73;
-    const LINGO = { 2: 'One Little Duck', 6: 'Half a Dozen', 9: "Doctor's Orders", 15: 'Young and Keen', 16: 'Sweet Sixteen', 18: 'Coming of Age', 20: 'One Score', 21: 'Key of the Door', 28: 'Overweight', 31: 'Get Up and Run', 33: 'All the Threes', 37: 'More Than Eleven', 45: 'Halfway There', 47: 'Four and Seven', 49: 'PC', 59: 'Brighton Line', 62: 'Turn on the Screw', 71: 'Bang on the Drum', 78: "Heaven's Gate", 80: 'Eight and Blank', 84: 'Seven Dozen' };
-    const CALLS = [].concat(
-      [20, 6, 47, 15, 80, 21, 45, 33, 18].map((n, i) => ({ n, T: 16 + 3 * i, d: 1.6 })),
-      [{ n: 59, T: 43, d: 1.6 }],
-      [9, 31, 62, 28, 71, 2, 49, 37, 84, 16, 78].map((n, i) => ({ n, T: +(55 + 1.1 * i).toFixed(2), d: 0.7 })));
-    const CALL = {}; CALLS.forEach(c => { CALL[c.n] = c; });
-    const CARDS = [
-      { code: 352, rows: [[6, 15, 21, 33, 0, 59, 0, 0, 0], [0, 16, 0, 37, 47, 0, 62, 71, 0], [9, 0, 28, 0, 49, 0, 0, 78, 84]] },
-      { code: 564, rows: [[3, 0, 0, 0, 40, 55, 0, 79, 88], [8, 13, 0, 30, 0, 56, 0, 0, 89], [0, 0, 23, 34, 48, 0, 65, 0, 90]] },
-      { code: 1830, rows: [[1, 0, 20, 0, 0, 0, 60, 70, 85], [7, 12, 0, 0, 36, 42, 0, 76, 0], [0, 0, 22, 38, 44, 57, 67, 0, 0]] }
-    ];
-    const MINE = new Set(CARDS.flatMap(c => c.rows.flat()).filter(Boolean));
-    // Two wins: a Line (59) and a Full House (78), each confirmed on the caller.
-    const WINS = [
-      { lock: 43.8, tap: 46.0, sheet: 46.3, pick: 47.3, confirm: 49.6, show: 50.0, ok: 53.4, end: 53.8, name: 'Line', big: 'LINE' },
-      { lock: 66.8, tap: 67.6, sheet: 67.9, pick: 68.1, confirm: 68.9, show: 69.2, ok: 99, end: 99, name: 'Full House', big: 'FULL<br>HOUSE' }
-    ];
-    // Visitor taps: number -> timeline time of the tap. Scrubbing back before a call forgets it.
-    const userDaub = {};
-    const tapI = (t, T) => (T != null && t >= T && t < T + 0.6 ? '<i class="tap"></i>' : '');
-    const pop = (t, T) => (t >= T && t < T + 0.45 ? ' pop' : '');
-    const daubT = n => {
-      const c = CALL[n]; if (!c) return Infinity;
-      const u = userDaub[n];
-      return u != null && u >= c.T ? Math.min(u, c.T + c.d) : c.T + c.d;
-    };
-    const calledAt = t => CALLS.filter(c => t >= c.T).map(c => c.n);
-    const winAt = t => WINS.find(w => t >= w.lock && t < w.end);
-    const fullHouseT = () => Math.max(...CARDS[0].rows.flat().filter(Boolean).map(daubT));
-
-    // QR: three finder squares plus a fixed pattern (decorative, like the share-code QR)
-    const QR = (() => { let h = ''; for (let i = 0; i < 441; i++) { const x = i % 21, y = Math.floor(i / 21);
-      const f = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7 && (x === a || x === a + 6 || y === b || y === b + 6 || (x > a + 1 && x < a + 5 && y > b + 1 && y < b + 5));
-      const inF = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
-      h += (f(0, 0) || f(14, 0) || f(0, 14) || (!inF && (x * 7 + y * 13 + x * y) % 5 < 2)) ? '<i class="k"></i>' : '<i></i>'; } return h; })();
-
-    // ---------- caller ----------
-    function board(called, last) {
-      let h = '';
-      for (let r = 0; r <= 10; r++) for (let c = 0; c <= 8; c++) {
-        const n = r === 10 ? (c === 8 ? 90 : 0) : c * 10 + r;
-        h += `<span class="bc${!n ? ' e' : n === last ? ' last' : called.includes(n) ? ' on' : ''}">${n || ''}</span>`;
-      }
-      return `<div class="board">${h}</div>`;
-    }
-    function callerTop(t, game, last) {
-      return `<div class="bn-top"><span class="bi"></span><span class="bi r">i</span><span class="logo">BingoNingo</span><span class="lingo">${game && last ? LINGO[last] : ''}</span></div>
-        <div class="bn-row"><span class="cb${game ? '' : ' red'}">Start${tapI(t, 13.6)}</span><span class="cb${game ? '' : ' lit'}">Player<br>Cards${tapI(t, 6.8)}</span><span class="cb lit">End</span><span class="cb lit">⚙</span><span class="ball${last ? pop(t, CALL[last].T) : ''}">${last || '-'}</span></div>`;
-    }
-    function caller(t) {
-      const game = t >= 15, called = game ? calledAt(t) : [], last = called[called.length - 1];
-      const w = winAt(t), locked = !!w && t < w.show + 0.01, nextCall = CALLS.find(c => c.T > t);
-      const fh = t >= WINS[0].end;
-      const nextTap = game && !w && nextCall && t >= nextCall.T - 0.3 ? tapI(t, nextCall.T - 0.3) : '';
-      let h = callerTop(t, game, last) +
-        `<div class="strip">${called.slice(-8).map(n => `<span class="${n === last ? 'last' : ''}">${n}</span>`).join('')}</div>` +
-        board(called, last) +
-        `<div class="bstat"><i>No Win</i><span>Remaining: ${game ? 90 - called.length : 0}</span></div>` +
-        `<div class="nextwin">${game ? 'Next: ' + (fh ? 'Full House' : 'Line') : ''}</div>` +
-        `<div class="foot"><span class="cb undo">↩</span><span class="cb">Check<br>Card</span>` +
-        (locked ? `<button type="button" class="cb cw go" data-act="win" aria-label="Confirm Win">Confirm<br>Win${tapI(t, w.tap)}</button>` : `<span class="cb cw">Confirm<br>Win</span>`) +
-        (game && !locked && nextCall ? `<button type="button" class="cb next go" data-act="next" aria-label="Call the next number">Next${nextTap}</button>` : `<span class="cb next${game && !w ? ' go' : ''}">Next</span>`) +
-        `</div>`;
-      if (t >= 7.2 && t < 12.8) h += selectSheet(t);
-      if (t >= 13.9 && t < 15) h += `<div class="dim"><div class="dlg"><h4>Ready to start?</h4>
-          <div class="kv"><span>Cards selected</span><b>3</b></div><div class="kv"><span>AutoCheck</span><em>On</em></div><div class="kv"><span>Confirm Win</span><em>Enabled</em></div>
-          <div class="acts"><span>Cancel</span><span class="go">Start game${tapI(t, 14.6)}</span></div></div></div>`;
-      if (w && t >= w.sheet && t < w.show) h += verifySheet(t, w, called, last);
-      if (w && t >= w.show) h += winOverlay(t, w);
-      return `<div class="bn">${h}</div>`;
-    }
-    function selectSheet(t) {
-      const added = t >= 11.0;
-      const typed = t < 8 ? '' : '0NB-SQNU'.slice(0, Math.min(8, Math.floor((t - 8) / 0.2) + 1));
-      const ini = t < 9.8 ? '' : 'SAM'.slice(0, Math.min(3, Math.floor((t - 9.8) / 0.2) + 1));
-      return `<div class="dim"><div class="sheet${t - 7.2 < 0.4 ? ' pop' : ''}"><h4>Select Cards</h4><div class="sub red">${added ? 3 : 0} of 2000</div>
-        <div class="pill-row"><span class="pill dis">Select All</span><span class="pill">Clear All</span><span class="pill">Confirm${tapI(t, 12.4)}</span></div>
-        <div class="panel"><div class="ph">OPTIONS</div><div class="opt"><span>Confirm Win</span><span class="tg${added ? ' on' : ''}"></span></div><div class="opt"><span>AutoCheck</span><span class="tg${added ? ' on' : ''}"></span></div>
-          <div class="ac1"><span>AUTO CHECK 1ST:</span><span>☑ Line</span><span>☐ 2 Lines</span><span>☑ Full House</span></div></div>
-        <div class="panel"><div class="ph">PLAYER CODES</div>
-          <div class="codein"><span class="inp${added || !typed ? ' ph0' : ''}">${added || !typed ? 'XXX-XXXX' : typed}</span><span class="inp ini${added || !ini ? ' ph0' : ''}">${added || !ini ? 'P1' : ini}</span><span class="plus">+${tapI(t, 10.8)}</span></div>
-          ${added ? `<div class="coderow${pop(t, 11)}"><span>SAM</span><u>0NB-SQNU</u><b>352</b><b>564</b><b>1830</b></div>` : ''}</div>
-        ${added ? CARDS.map(c => `<div class="cardrow sel">CARD ${c.code}</div>`).join('') : ''}
-        ${[1, 2, 3, 4].map(n => `<div class="cardrow">CARD ${n}</div>`).join('')}
-      </div>${added && t < 12.6 ? `<div class="toast pop">✓ AutoCheck available — cards selected</div>` : ''}</div>`;
-    }
-    function verifySheet(t, w, called, last) {
-      const picked = t >= w.pick + 0.3;
-      const cells = CARDS[0].rows.flat().map(n => `<span class="${n && called.includes(n) ? 'y' + (n === last ? ' lc' : '') : ''}">${n || ''}</span>`).join('');
-      return `<div class="dim"><div class="sheet${pop(t, w.sheet)}"><h4 style="font-size:12px">Verify card</h4><div class="sub">Ask the player for their card number and tap it below to verify.</div>
-        <span class="vbtn${picked ? ' ok' : ''}">352${tapI(t, w.pick)}</span>
-        ${picked ? `<div class="panel"><div class="vhead"><span>Card 352</span><span>SAM</span><em>${w.name}</em></div><div class="vgrid">${cells}</div><div class="vstat"><span>Win status</span><b>${w.name} confirmed</b></div></div>
-        <div class="bigbtn">Confirm win${tapI(t, w.confirm)}</div>` : ''}</div></div>`;
-    }
-    function winOverlay(t, w) {
-      const conf = w.name === 'Full House' ? `<div class="confetti">${Array.from({ length: 28 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:-${((i * 0.37) % 2.6).toFixed(2)}s;background:${['#ff4d4d', '#ffcc00', '#3d9df5', '#32cd32', '#ff5da2'][i % 5]}"></i>`).join('')}</div>` : '';
-      return `<div class="win">${conf}<div class="big pop">${w.big}</div><div class="cd pop">CARD 352</div><div class="mini">SAM · CARD 352 · ${w.name}</div><span class="okb">OK${tapI(t, w.ok)}</span></div>`;
-    }
-
-    // ---------- player ----------
-    function playerTop(t, playing) {
-      return `<div class="bn-top" style="height:36px"><span class="bi"></span><span class="bi r">i</span><span class="bi r"></span><span class="bi g"></span>
-        <span class="pbtn ng${playing ? '' : ' lit'}">New<br>Game${tapI(t, 1.0)}</span><span class="pbtn${playing ? ' lit' : ''}">End<br>Game</span></div>`;
-    }
-    function cardsHtml(t) {
-      const called = new Set(calledAt(t));
-      return CARDS.map(cd => `<div class="pcard"><h5><span>SAM</span><span>CARD ${cd.code}</span></h5><div class="pgrid">${cd.rows.flat().map(n => {
-        if (!n) return '<span class="pc"></span>';
-        if (!called.has(n)) return `<span class="pc">${n}</span>`;
-        const dt = daubT(n);
-        if (t >= dt) return `<span class="pc d${pop(t, dt)}">${n}${userDaub[n] != null && userDaub[n] < CALL[n].T + CALL[n].d ? '' : tapI(t, dt)}</span>`;
-        return `<button type="button" class="pc due" data-act="daub" data-n="${n}" aria-label="Daub ${n}">${n}</button>`;
-      }).join('')}</div></div>`).join('');
-    }
-    function player(t) {
-      Object.keys(userDaub).forEach(n => { if (t < CALL[n].T || t < userDaub[n] - 0.05) delete userDaub[n]; });
-      let h;
-      if (t < 1.3) {
-        h = playerTop(t, false) + `<div class="steps"><span><b>Step 1:</b>Click New Game</span><span><b>Step 2:</b>Pick your cards</span><span><b>Step 3:</b>Share your code with the caller</span><span><b>Step 4:</b>Confirm and play</span></div>`;
-      } else if (t < 12.6) {
-        h = playerTop(t, false);
-        if (t < 5.8) {
-          const ini = t < 1.6 ? '' : 'SAM'.slice(0, Math.min(3, Math.floor((t - 1.6) / 0.25) + 1)), got = t >= 3.3;
-          h += `<div class="dim" style="padding-top:60px"><div class="sheet${pop(t, 1.3)}"><h4 style="font-size:12px">Pick up to 3 cards:</h4><div class="sub">Total Cards: 2,000</div>
-            <div class="opt" style="justify-content:center;gap:6px"><span>Your initials</span><span class="inp ini${ini ? '' : ' ph0'}" style="font-size:10px">${ini || '&nbsp;'}</span></div>
-            <div class="panel" style="padding:5px;color:#bbbbbb">Quick Pick Random Cards</div>
-            <div class="qp"><span>1</span><span>2</span><span class="${got ? 'on' : ''}">3${tapI(t, 3.0)}</span></div>
-            ${got ? `<div class="panel" style="padding:4px;gap:3px">${CARDS.map(c => `<div class="cardrow sel${pop(t, 3.3)}" style="background:#1f7a1f;border-color:#44cc44">CARD ${c.code}</div>`).join('')}</div>` : ''}
-            <div class="bigbtn" style="padding:10px;font-size:11px">Check Cards (${got ? 3 : 0}/3)${tapI(t, 5.4)}</div></div></div>`;
-        } else {
-          h += `<div class="dim" style="padding:50px 14px 8px"><div class="sheet${pop(t, 5.8)}" style="align-items:center;text-align:center">
-            <span>Give the share code to the bingo caller for them to scan or enter, to check for repeat cards and enable auto check.</span>
-            <span class="sub" style="margin:0">Your share code</span><span class="code">0NB-SQNU-SAM</span><div class="qr">${QR}</div>
-            <div class="dlg" style="margin:0;padding:0;border:0;background:none;width:100%"><div class="acts" style="margin:0"><span style="background:#444444;border-color:#444444">Change Cards</span><span style="background:#e8455a;border-color:#e8455a">Confirm Cards (3/3)${tapI(t, 12.2)}</span></div></div></div></div>`;
-        }
-      } else {
-        const fhT = fullHouseT();
-        h = playerTop(t, true) + cardsHtml(t) + (t >= fhT && t < fhT + 2.6 ? '<div class="bingo">BingoNingo!</div>' : '');
-      }
-      return `<div class="bn">${h}</div>`;
-    }
-
-    function act(name, data, t) {
-      if (name === 'daub') { const n = +data.n; if (CALL[n] && t >= CALL[n].T) userDaub[n] = t; return; }
-      if (name === 'next') { const c = CALLS.find(x => x.T > t + 0.05); if (c && !winAt(t)) return c.T; return; }
-      if (name === 'win') { const w = winAt(t); if (w && t < w.tap) return w.tap + 0.01; }
-    }
-
-    return {
-      END, still: 37.8, maxScale: 1, narrowAt: 0.8, clock: '19:30',
-      chapters: [
-        { t: 0, n: 'Pick cards', c: 'Sam opens BingoNingo Cards and quick-picks three cards.' },
-        { t: 6, n: 'Share code', c: 'Sam shows the share code. The caller types it in, AutoCheck switches on, and the game starts.' },
-        { t: 15, n: 'Calling', c: 'Each number is read out loud. <b>Tap it on Sam\'s card</b> to daub it, or watch it daub itself. <b>Next</b> on the caller calls the next number.' },
-        { t: 42.5, n: 'Line!', c: '59 completes the top line of card 352. AutoCheck spots it and <b>Confirm Win</b> lights up on the caller.' },
-        { t: 54, n: 'Full House', c: 'The calls keep coming until every number on card 352 is gone: Full House, and BingoNingo! on Sam\'s phone.' }
-      ],
-      devices: [{ who: 'caller', host: true, label: '<small>Host</small>Bingo Caller' }, { who: 'sam', label: '<small>Player</small>Sam · BingoNingo Cards' }],
-      screen: (who, t) => (who === 'caller' ? caller(t) : player(t)),
-      act
-    };
-  })();
-  Demo(document.querySelector('[data-demo="bn"]')).load(BN);
 
   // ---- QuizBlitz example: the host + player demo from thecrazycat/QuizBlitz, trimmed ----
   // Plays 0-25 s of the original (lobby, round 1, reveal), then jumps to the awards (70.5 s on).

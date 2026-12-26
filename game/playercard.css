@@ -1480,3 +1480,20 @@ body.big-card-active .big-card-share-code {
   max-width: none;
   flex-shrink: 0;
 }
+
+/* Hints hidden: the way to bring them back is a proper button, not the small grey link */
+body.help-dots-hidden .help-dots-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--text-muted, #aaa);
+  border-radius: 10px;
+  color: var(--text-primary, #eee);
+  font-size: 15px;
+  opacity: 1;
+}
