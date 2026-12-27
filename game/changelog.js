@@ -1,6 +1,22 @@
 window.CHANGELOG = {
 
-  '20261226-205149': {
+  '20261227-110851': {
+    changes: [
+      { tag: 'new', text: 'Print Cards is new: much bigger numbers, shaded empty squares, cut lines, your event name on every card, A4 or US Letter, and an ink saver', editions: 'full' },
+      { tag: 'new', text: 'New card sheets: 4 large print, 12 in threes, 18 and 24 cards (18 replaces 20). Type how many players you have and the app works out the pages', editions: 'full' },
+      { tag: 'new', text: 'Batch codes on printed sheets: print more cards another day without repeating any, or print a spoiled sheet again', editions: 'full' },
+      { tag: 'update', text: 'QR codes on the back of printed cards are further apart, so it is easier to scan the right one', editions: 'full' },
+      { tag: 'new', text: 'New Stats on the main menu: games played, wins and your quickest Full House', editions: 'full' },
+      { tag: 'new', text: 'New Stats on the main menu: games played, full cards and numbers marked', editions: 'free' },
+      { tag: 'new', text: 'Player Cards: if another player has one of your cards, tap ↻ in Check Cards for a new random set without going back', editions: 'all' },
+      { tag: 'new', text: 'Player Cards: playing alongside printed cards? Type the batch code from a printed card and you won\'t be given a card that was printed. You also start with as many cards as the printed players have', editions: 'all' },
+      { tag: 'update', text: 'The guided tours now show the new features', editions: 'all' },
+      { tag: 'fix', text: 'Holding a ? label no longer selects its text instead of opening the tip', editions: 'all' },
+      { tag: 'fix', text: 'Print Cards: Back now closes an open tip instead of leaving the page', editions: 'full' }
+    ]
+  },
+
+  '20261226-202942': {
     changes: [
       { tag: 'update', text: 'Auto Call now waits for you after a win (Pause on Win is on by default) — press ▶ to carry on. Turn it off in Auto Call settings to carry on after 5 seconds', editions: 'full' },
       { tag: 'fix', text: 'Auto Call no longer drops an unconfirmed win without telling you: it now shows "Win missed"', editions: 'full' },

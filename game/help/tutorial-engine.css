@@ -91,7 +91,7 @@
    the real app button underneath the spotlight cutout. */
 .tut-btn-primary,
 .tut-glow-target {
-  animation: tut-glow-flash 1.6s ease-in-out infinite;
+  animation: tut-glow-flash 1.6s ease-in-out infinite !important;   /* replaces the button's own pulse, which changes its size */
 }
 
 @keyframes tut-glow-flash {
@@ -197,7 +197,8 @@
 .tour-offer-row   { display: flex; justify-content: flex-end; gap: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .tut-tap, .tut-btn-primary, .tut-glow-target { animation: none; }
+  .tut-tap, .tut-btn-primary { animation: none; }
+  .tut-glow-target { animation: none !important; }
 }
 
 /* Compact caption — used when the normal one cannot avoid the spotlight / keepVisible elements */

@@ -171,7 +171,7 @@ caller_start: {
   caller_check_card: {
     title: 'Check Card #',
     body: [
-      'Type a card number to look up a specific card during a game.',
+      'Type a card number and press <strong>Enter</strong> to look up a specific card during a game. You can also tap a card in the list.',
       'The card\'s numbers highlight in yellow on the bingo grid, showing which have been called and which are still outstanding.',
       'The win status of that card is also shown — useful for verifying a player\'s claim.'
     ],
@@ -218,9 +218,20 @@ caller_start: {
       'Instantly selects 1, 2, or 3 cards at random for you.',
       '<strong>Quick Pick 2</strong> and <strong>Quick Pick 3</strong> are guaranteed to select cards with <strong>no shared numbers</strong> between them — so you\'ll never mark the same number on two cards at once.',
       'The reset (↺) button clears your current selection so you can start again.',
+      'If the caller says another player already has one of your cards, tap <strong>↻ Pick other cards</strong> in Check Cards to get a new set.',
       'Quick Pick 2 and 3 are disabled in Big Card Mode.'
     ],
     image: 'quick-pick.png'
+  },
+
+  player_printed_cards: {
+    title: 'Printed Cards in the Game',
+    body: [
+      'Turn this on when some players have cards printed from this game (Print Cards in the full app) and you are using the app. It leaves their cards out of Quick Pick and the card list, so you can\'t get the same one.',
+      'Printed players have 2 cards each, or 3 if the code starts with T, so the same number is picked for you. Tap 1, 2, 3 or ↺ to change that.',
+      'Type the batch code from any printed card, for example <strong>K7M2-28</strong>. It is at the top, after the card number, and is the same on every card printed together. If more were printed later the number is higher: use the highest one.',
+      'Two people using the app can still pick the same card, so the caller should still check for repeats.'
+    ]
   },
 
   player_share_code: {
@@ -291,30 +302,62 @@ caller_start: {
      ============================================================ */
 
   print_card_layout: {
-    title: 'Card Layout',
+    title: 'Cards on Each Sheet',
     body: [
-      'Controls how many cards are printed per A4 page.',
+      'Pick how many cards go on a sheet. Fewer cards means bigger numbers.',
+      'Cards come in groups: one group for each player, with no numbers in common. A group is stacked one card above the other, except on the 6 and 10 card sheets, where the two cards sit side by side. The share code at the top right of each card loads the whole group into the BingoNingo app.'
     ],
     list: [
-      '<strong>1×2</strong> — 2 large cards per page, best for players who need bigger text',
-      '<strong>2×3</strong> — 6 cards per page, good for small groups',
-      '<strong>2×5</strong> — 10 cards per page, portrait orientation',
-      '<strong>3×4</strong> — 12 cards per page, good all-rounder',
-      '<strong>4×5</strong> — 20 cards per page, best for large events'
+      '<strong>2 extra large</strong>: the biggest numbers, one player per sheet',
+      '<strong>4 large print</strong>: two players per sheet, for anyone who finds small numbers hard to read',
+      '<strong>6, 10 or 12 cards</strong>: three, five or six players per sheet',
+      '<strong>12 in threes</strong>: four players per sheet, with three cards each',
+      '<strong>18 or 24 cards</strong>: nine or twelve players per sheet, best for big events'
     ],
-    body2: 'In <strong>Random with Share Codes</strong> mode, cards are printed in pairs. Each pair is grouped with a share code above it so players can load both cards into the BingoNingo app.',
 	image: 'print-card-layout.png'
+  },
+
+  print_how_many: {
+    title: 'How Many?',
+    body: [
+      '<strong>Players</strong>: type how many people are playing and the page works out the sheets. Each player gets one group of cards. The last sheet is always filled, so you have spare groups for late arrivals.',
+      '<strong>Pages</strong>: choose the number of sheets yourself.'
+    ]
+  },
+
+  print_batch: {
+    title: 'Batch Codes',
+    body: [
+      'A batch code lets you print more cards another day without repeating any. It is at the bottom of every sheet, for example <strong>K7M2-28</strong>.',
+      'Tap <strong>Continue a batch</strong> and type a code, or keep the one filled in: this device remembers the last batch it made.',
+      'You can change the layout, style or paper in the middle of a batch, but not between pairs and threes. Codes for threes start with T.',
+      'Each sheet has two codes:'
+    ],
+    list: [
+      '<strong>New cards</strong>: carries on with cards that haven\'t been printed yet. It is also on every card, in case the sheet is cut up, and app players can type it in Player Cards so they don\'t get a printed card',
+      '<strong>This sheet again</strong>: prints exactly the same sheet, for one that was spoiled'
+    ],
+	image: 'print-batch-code.png'
+  },
+
+  print_event: {
+    title: 'Event Name',
+    body: [
+      'Prints a name at the top of every card, for example "Christmas Bingo". It is remembered for next time.',
+      'Tap ✕ to clear it. With the box empty, no name is printed.',
+      'Emoji and some letters can\'t be printed. The page tells you which ones.'
+    ]
   },
 
   print_order: {
     title: 'Order',
     body: [
-      'Controls how cards are arranged across the printed pages.',
+      'How the cards are arranged. Most people never need to change this.',
     ],
     list: [
-      '<strong>Random with Share Codes</strong> — cards are paired randomly, and the two cards in a pair have no numbers in common. A share code is printed above each pair. Recommended for events where players will use the BingoNingo app.',
-      '<strong>Random</strong> — cards in random order with no grouping or share codes. Good for purely physical play.',
-      '<strong>Sequential</strong> — cards printed in numeric order (Card 1, Card 2, …). Choose a page range to print a subset. Cards are not paired, so cards next to each other can share numbers.'
+      '<strong>Groups</strong>: each player\'s cards have no numbers in common and share one code. Batch codes only work with this order.',
+      '<strong>Random</strong>: single cards in a random order, with no groups or share codes.',
+      '<strong>Sequential</strong>: Card 1, Card 2 and so on. Choose which sheet to start at. Cards next to each other can share numbers.'
     ],
 	image: 'print-card-order.png'
   },
@@ -322,31 +365,47 @@ caller_start: {
   print_style: {
     title: 'Style',
     body: [
-      'Changes the visual theme of the printed cards.',
-      'Options include Plain, Christmas, Easter, Neon, Halloween, Retro, Gold, Kids, Minimal, and Casino.',
-      'A preview is shown on screen before you download. The final PDF may differ slightly in size and spacing from the preview.'
+      'Changes the colours of the printed cards: Plain, Christmas, Easter, Neon, Halloween, Retro, Gold, Kids, Minimal or Casino.',
+      '<strong>Shade empty squares</strong> makes the numbers stand out.',
+      '<strong>Ink saver</strong> prints white cards with thin grey lines and no shading, whatever the style.',
+      'The preview shows exactly what will print.'
     ],
 	image: 'print-card-style.png'
   },
 
-  print_duplex_qr: {
-    title: 'Add QR Rear Page (Duplex)',
+  print_cut_lines: {
+    title: 'Cut Lines',
     body: [
-      'When enabled, a <strong>rear page</strong> is added after every card sheet in the PDF — designed for duplex (double-sided) printing.',
-      'Each cell on the rear page contains a QR code and card number, lined up so each QR lands directly behind its card.',
-      'Set <strong>Printer flips on</strong> to match the double-sided setting on your printer. Most printers use <strong>long edge</strong>. The back pages can look upside down in the PDF; that is correct. If the QR codes print upside down or behind the wrong cards, choose the other edge.',
-      'Players or the caller can scan the QR code to instantly load that card in the BingoNingo app.',
-      'In <strong>Random with Share Codes</strong> mode, a group QR badge also appears in the gutter between each pair of cards — scanning it loads both cards at once.'
+      'Prints faint dashed lines with scissors between the groups. Cut along them and hand one group to each player.',
+      'There is no line inside a group, so a player\'s cards stay together.'
+    ]
+  },
+
+  print_duplex_qr: {
+    title: 'QR Codes on the Back',
+    body: [
+      'Adds a back page to every sheet, for double-sided printing. The caller scans a code to add that player\'s cards to the game.',
+      'The large code in a box adds the whole group. The small codes marked <strong>Card … only</strong> add just that card, and each one is behind its own card.',
+      'Set <strong>Printer flips on</strong> to match the double-sided setting on your printer. Most printers use <strong>long edge</strong>. The back pages can look upside down in the PDF; that is correct. If the codes print upside down or behind the wrong cards, choose the other edge.',
+      'Not sure? Print a test sheet first.'
+    ]
+  },
+
+  print_test_sheet: {
+    title: 'Test Sheet',
+    body: [
+      'Prints one sheet, front and back, so you can check the size, the colours and the double-sided setting before printing the rest.',
+      'Don\'t hand it out: sheet 1 has the same cards. A test sheet doesn\'t use up any cards from the batch.'
     ]
   },
 
   print_download: {
-    title: 'Download PDF',
+    title: 'Save or Print',
     body: [
-      'Generates and downloads the bingo cards as an A4 PDF file.',
-      'On Android, the share sheet opens so you can save to Downloads, send via email, print directly, or share to another app.',
-      'In a web browser, the PDF downloads automatically.',
-      'The number of pages downloaded depends on the <strong>Number of Pages</strong> or <strong>Page Range</strong> setting.'
+      'Makes a PDF for A4 or US Letter paper, for the number of players or pages you chose.',
+      'On Android, the share sheet opens so you can print it, save it, email it or send it to another app.',
+      'In a web browser, the PDF downloads.',
+      'When printing, choose <strong>Actual size</strong> or 100% if your printer offers it.'
     ]
   },
 

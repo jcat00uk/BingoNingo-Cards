@@ -199,6 +199,144 @@ button:not(:disabled):active {
   }
 }
 
+/* Stats tile (Android apps only) and its sheet, filled by startmenu.js */
+.menu-tile[hidden],
+.how-steps li[hidden] {
+  display: none;
+}
+
+.menu-tile-wide {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+#statsBody {
+  font-size: 14px;
+}
+
+#statsBody .friends-tabs {
+  margin-bottom: 16px;
+}
+
+#statsBody .friends-tabs button {
+  min-height: 44px;
+}
+
+.stats-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats-hero strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.stats-hero span {
+  color: var(--text-muted);
+}
+
+/* A bingo ball */
+.stats-ball {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ff8d8d, #d40f1f 45%, #8a0510);
+  display: grid;
+  place-items: center;
+}
+
+.stats-ball b {
+  min-width: 62px;
+  height: 62px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 31px;
+  background: #fff;
+  color: #111;
+  font-size: 30px;
+  display: grid;
+  place-items: center;
+}
+
+.stats-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stats-three div {
+  background: var(--bg-cell, #2a2a2a);
+  border-radius: 10px;
+  padding: 10px 4px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.stats-three b {
+  display: block;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.stats-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+
+.stats-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.stats-foot button {
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.stats-ask-row {
+  border: 0;
+}
+
+.stats-ask-row button {
+  flex: 1;
+}
+
+.stats-foot #statsResetYes {
+  background: #c00;
+  border-color: #c00;
+  color: #fff;
+}
+
+.menu-sheet-body .stats-ask {
+  font-size: 16px;
+}
+
+.menu-sheet-body .stats-none {
+  text-align: center;
+  padding: 24px 10px;
+}
+
 /* Footer — version (7-tap ad debug target) + Ad preferences on one line */
 .menu-footer {
   margin-top: auto;

@@ -37,7 +37,8 @@
         <li>In Advanced mode, cards are sorted by how many numbers they share with your current selection — fewer shared numbers appear first. Cards with 6 or more shared numbers are greyed out and blocked.</li>
         <li>Cards showing an amber <strong>X shared</strong> label have some overlapping numbers — they can still be selected but some numbers will appear on more than one of your cards.</li>
         <li>If a number appears on more than one of your cards, tapping it will automatically mark it on all your cards.</li>
-        <li>Tap <strong>Check Cards</strong> to review your share code with the caller, then tap <strong>Confirm Cards</strong> to load your cards.</li>
+        <li>Tap <strong>Check Cards</strong> to review your share code with the caller, then tap <strong>Confirm Cards</strong> to load your cards. If someone already has one of your Quick Pick cards, tap <strong>↻ Pick other cards</strong> to get a new set.</li>
+        <li>Playing with people who have printed cards? Turn on <strong>Some players have printed cards</strong> and type the batch code from any card printed with BingoNingo. You are never given one of theirs, and you start with as many cards as they have (2 or 3).</li>
         <li>Tap <strong>🎨</strong> to change the card theme — pick a preset or customise the background, number, highlight and title colours individually. Tap <strong>Save theme</strong> to keep your changes. The <strong>QR button</strong> next to 🎨 lets you show your share code and QR to the caller at any time during the game — it is greyed out until cards are confirmed.</li>
         <li>Single click/tap a number to mark it.</li>
         <li>Double-tap or press and hold a number to undo it.</li>
@@ -234,6 +235,23 @@
   </div>
   <div id="bigCardModeHint" class="selection-toggle-hint" style="display:none;">Screen will switch to landscape rotation when your card selection is confirmed.</div>
 
+  <!-- Mixed games: leaves the cards on printed sheets out of Quick Pick and the list -->
+  <div class="toggle-row" id="printedRow">
+    <label class="switch" for="printedToggle">
+      <input type="checkbox" id="printedToggle">
+      <span class="slider"></span>
+    </label>
+    <label for="printedToggle" id="printedLabel" style="font-size:13px;color:#aaa;cursor:pointer;">Some players have printed cards</label>
+  </div>
+  <div id="printedBox" class="printed-box" style="display:none;">
+    <label for="printedCode">Type the batch code from any card printed with BingoNingo</label>
+    <div class="printed-row">
+      <input type="text" id="printedCode" placeholder="K7M2-28" aria-describedby="printedMsg" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+      <button type="button" id="printedClear" aria-label="Clear code">✕</button>
+    </div>
+    <div id="printedMsg" role="status"></div>
+  </div>
+
   <button class="quick-pick-collapse-btn" id="quickPickCollapseBtn" aria-expanded="true">
     <span id="quickPickLabel">Quick Pick Random Cards</span>
     <span class="qp-arrow">▲</span>
@@ -309,7 +327,9 @@
 <script src="theme-loader.js?v=.0.0" defer></script>
 <script src="qr.js?v=.0.0" defer></script>
 <script src="utils.js?v=.0.0" defer></script>
+<script src="stats.js?v=.0.0" defer></script>
 <script src="cardindex.js?v=.0.0" defer></script>
+<script src="print-sheet.js?v=.0.0" defer></script>
 <script src="playercard.js?v=.0.0" defer></script>
 <script src="back-handler.js?v=.0.0" defer></script>
 
@@ -322,6 +342,7 @@ window.addEventListener('DOMContentLoaded', function () {
     { id: 'qrBtn',                  key: 'player_qr_code',            type: 'button' },
     { id: 'themeBtn',               key: 'player_theme',              type: 'button' },
     { id: 'bigCardModeLabel',        key: 'player_big_card_mode',      type: 'label'  },
+    { id: 'printedLabel',           key: 'player_printed_cards',      type: 'label'  },
     { id: 'quickPickLabel',         key: 'player_quick_pick',         type: 'label'  },
     { id: 'advancedSelectionLabel', key: 'player_advanced_selection', type: 'label'  },
   ]);

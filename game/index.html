@@ -61,6 +61,11 @@
       <span class="toggle-slider"></span>
     </div>
   </label>
+  <!-- Android apps only: shown by startmenu.js -->
+  <button class="menu-tile menu-tile-wide" id="statsBtn" data-sheet="statsBody" aria-expanded="false" aria-controls="menuSheet" hidden>
+    <svg class="sec-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-8M12 21V4M19 21v-12M2 21h20"/></svg>
+    <span>Stats</span>
+  </button>
 </div>
 
 <!-- Footer — version label (7-tap ad debug target, filled by startmenu.js) + Ad preferences
@@ -96,6 +101,10 @@
       <li id="howStepPrint">
         <span class="how-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg></span>
         <span><strong>3. No phone? Print</strong><br><span class="how-step-text">Print Cards makes PDF sheets to hand out.</span></span>
+      </li>
+      <li id="howStepStats" hidden>
+        <span class="how-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-8M12 21V4M19 21v-12M2 21h20"/></svg></span>
+        <span><strong>See your totals</strong><br><span class="how-step-text">Stats keeps count of your finished games on this device.</span></span>
       </li>
     </ol>
 
@@ -143,6 +152,9 @@
     <div class="menu-sheet-body" id="pageThemeBody" data-title="Page theme" hidden>
       <div id="simpleThemePicker"></div>
     </div>
+
+    <!-- Filled by startmenu.js -->
+    <div class="menu-sheet-body" id="statsBody" data-title="Stats" hidden></div>
   </div>
 </div>
 
@@ -161,6 +173,7 @@
 <script src="theme-presets.js?v=.0.0" defer></script>
 <script src="theme-core.js?v=.0.0" defer></script>
 <script src="theme-picker-simple.js?v=.0.0" defer></script>
+<script src="stats.js?v=.0.0" defer></script>
 <script src="startmenu.js?v=.0.0" defer></script>
 
 

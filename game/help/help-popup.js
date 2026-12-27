@@ -163,8 +163,11 @@
   function attachLongPress(el, key) {
     var moved = false;
     var startX, startY;
+    el.classList.add('help-hold');   // no text selection: it would cancel the press
 
     function onDown(e) {
+      clearTimeout(pressTimer);
+      if (e.target.closest('input, select, textarea')) return;   // a box in the same row has its own hold
       moved = false;
       startX = e.clientX;
       startY = e.clientY;
@@ -180,7 +183,7 @@
     }
 
     function onMove(e) {
-      if (Math.abs(e.clientX - startX) > 8 || Math.abs(e.clientY - startY) > 8) {
+      if (Math.abs(e.clientX - startX) > 12 || Math.abs(e.clientY - startY) > 12) {
         moved = true;
         clearTimeout(pressTimer);
       }
@@ -196,8 +199,11 @@
     el.addEventListener('pointercancel', onUp);
 
     // Prevent context menu on long press (mobile)
+    // It comes at the system's own hold time, which can be before ours. A mouse keeps its right-click menu.
+    var touched = false;
+    el.addEventListener('pointerdown', function (e) { touched = e.pointerType !== 'mouse'; });
     el.addEventListener('contextmenu', function (e) {
-      if (currentTarget === el) e.preventDefault();
+      if (touched || currentTarget === el) e.preventDefault();
     });
   }
 
@@ -241,6 +247,7 @@
   // type 'button' → CSS ::after dot, long press on the element itself
   // type 'label'  → inline dot appended, long press on the element
   // type 'row'    → inline dot on label, long press on whole row element
+  // hold: with 'label', a selector for the element around it that takes the long press (easier to hit)
 
   window.initDotsToggle = function () { initDotsToggle(); };
 
@@ -266,6 +273,7 @@
         addButtonDot(el, cfg.lightBg);
       } else if (cfg.type === 'label') {
         addInlineDot(el, cfg.lightBg);
+        if (cfg.hold) pressTarget = el.closest(cfg.hold) || el;
       } else if (cfg.type === 'row') {
         // dot on the label child, press on the whole row
         var lbl = el.querySelector('label, span.options-row-label, span.settings-row-label, span.autocheck-options-label, span.tts-sub-label, span.player-codes-title, span.share-code-label, div');

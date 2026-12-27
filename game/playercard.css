@@ -448,6 +448,37 @@ body.big-card-active .big-card-initials {
   margin: 8px 0;
 }
 
+.printed-box {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.printed-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+.printed-row input,
+.printed-row button {
+  min-height: 44px;
+  box-sizing: border-box;
+  font-size: 16px;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.printed-row input { width: 150px; text-align: center; font-weight: 700; letter-spacing: 1px; }
+.printed-row input::placeholder { font-weight: 400; opacity: 0.6; }
+.printed-row button { width: 44px; cursor: pointer; }
+#printedMsg { min-height: 18px; }
+#printedMsg.ok  { color: #6fd183; }
+#printedMsg.bad { color: #ff9c8a; }
+
 .random-pick-container {
   display: flex;
   flex-direction: column;

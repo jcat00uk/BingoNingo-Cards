@@ -291,6 +291,13 @@
 
 /* ── HIDE ALL DOTS toggle ───────────────────── */
 body.help-dots-hidden .help-dot,
+/* Anything with a hold tip */
+.help-hold, .help-hold * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 body.help-dots-hidden .help-available::after,
 body.help-dots-hidden #winTypeHelpDot {
   display: none !important;
