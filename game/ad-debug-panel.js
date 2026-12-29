@@ -193,6 +193,37 @@
     document.body.appendChild(_panel);
   }
 
+  // ---- Playtest log (playtest-log.js) and Copy debug info ----
+  var PT_BTN = 'flex:1;min-width:80px;padding:8px 4px;background:#222;border:1px solid #666;border-radius:6px;color:#eee;cursor:pointer;font-size:12px';
+  function playtestHtml() {
+    return '<div style="border-bottom:1px solid #444;padding-bottom:10px;margin-bottom:10px">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#aaa;margin-bottom:8px"><span>Version ' + (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'dev') + '</span>' +
+      '<button id="ptlog-copy" style="' + PT_BTN.replace('flex:1;', '') + ';padding:8px 10px">📋 Copy debug info</button></div>' +
+      '<label style="display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px"><input type="checkbox" id="ptlog-on" style="width:22px;height:22px;margin:0">📝 Playtest log</label>' +
+      '<div id="ptlog-status" role="status" style="font-size:12px;color:#aaa;margin-bottom:8px"></div>' +
+      '<div style="display:flex;gap:8px"><button id="ptlog-send" style="' + PT_BTN + '">Send log</button><button id="ptlog-clear" style="' + PT_BTN + '">Clear</button></div></div>';
+  }
+
+  function wirePlaytest(panel) {
+    function $(id) { return panel.querySelector('#ptlog-' + id); }
+    function show(s) {
+      $('on').checked = s.on;
+      $('status').textContent = window.PlaytestLog.line(s);
+      $('send').disabled = $('clear').disabled = !s.bytes;
+    }
+    function refresh() { window.PlaytestLog.status().then(show); }
+    function sure(on) { $('clear').textContent = on ? 'Tap again to clear' : 'Clear'; clearTimeout(sure.timer); if (on) sure.timer = setTimeout(sure, 4000); }
+    $('on').onchange = function () { window.PlaytestLog.setOn($('on').checked).then(show).then(function () { setTimeout(refresh, 500); }); };   // the header is written a moment later
+    $('send').onclick = function () { window.PlaytestLog.send().catch(function (e) { showMsg(e.message); }); };
+    $('clear').onclick = function () {
+      if ($('clear').textContent === 'Clear') { sure(true); return; }
+      sure(false);
+      window.PlaytestLog.clear().then(show);
+    };
+    $('copy').onclick = function () { window.PlaytestLog.copyDebugInfo().then(function () { showMsg('Copied'); }); };
+    refresh();
+  }
+
   function renderExpanded() {
     if (_panel) { _panel.remove(); _panel = null; }
     clearInterval(_refreshTimer);
@@ -212,7 +243,7 @@
 
     _panel.innerHTML = [
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">',
-        '<span style="font-size:13px;font-weight:bold;color:#ff6644">&#x1F527; Ad Debug</span>',
+        '<span style="font-size:13px;font-weight:bold;color:#ff6644">&#x1F527; Debug</span>',
         '<div style="display:flex;gap:6px">',
           '<button id="addbg-collapse" style="background:#333;border:1px solid #555;border-radius:4px;',
             'color:#eee;padding:2px 10px;cursor:pointer;font-size:13px;line-height:1.4">&#x2212;</button>',
@@ -220,8 +251,9 @@
             'color:#eee;padding:2px 10px;cursor:pointer;font-size:13px;line-height:1.4">&#x2715;</button>',
         '</div>',
       '</div>',
+      window.PlaytestLog ? playtestHtml() : '',
       '<div class="addbg-status"></div>',
-      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">',
+      '<div id="addbg-ads" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">',
         '<button id="addbg-reset" style="flex:1;min-width:80px;padding:8px 4px;',
           'background:#2a1a1a;border:1px solid #cc4400;border-radius:6px;',
           'color:#ff8866;cursor:pointer;font-size:12px">Reset Timers</button>',
@@ -240,6 +272,11 @@
 
     document.body.appendChild(_panel);
 
+    if (window.PlaytestLog) wirePlaytest(_panel);
+    if (!window.AdMobManager) {   // a build without ads
+      _panel.querySelector('.addbg-status').style.display = 'none';
+      _panel.querySelector('#addbg-ads').style.display = 'none';
+    }
     _panel.querySelector('#addbg-close').addEventListener('click', lockAndClose);
     _panel.querySelector('#addbg-collapse').addEventListener('click', function () {
       sessionStorage.setItem(SS_KEY_COLLAPSED, '1');
@@ -319,7 +356,7 @@
 
     _panel.innerHTML = [
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">',
-        '<span style="font-size:13px;font-weight:bold;color:#ff6644">&#x1F512; Ad Debug Locked</span>',
+        '<span style="font-size:13px;font-weight:bold;color:#ff6644">&#x1F512; Debug Locked</span>',
         '<button id="addbg-pw-cancel" style="background:#333;border:1px solid #555;border-radius:4px;',
           'color:#eee;padding:2px 10px;cursor:pointer;font-size:13px;line-height:1.4">&#x2715;</button>',
       '</div>',

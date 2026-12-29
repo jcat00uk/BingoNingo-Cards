@@ -494,32 +494,35 @@ body.big-card-active .big-card-initials {
   margin-bottom: 6px;
 }
 
-.quick-pick-collapse-btn {
-  width: 100%;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 13px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  cursor: pointer;
+.pick-or {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 4px;
-  transition: background 0.2s;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text-muted);
 }
+.pick-or::before, .pick-or::after { content: ''; flex: 1; border-top: 1px solid var(--border); }
 
-.qp-arrow {
-  font-size: 11px;
-  color: #666;
-  transition: transform 0.2s;
-  display: inline-block;
-}
+#quickPickLabel { font-size: 15px; color: var(--text-primary); }
+.random-pick-container { width: 100%; }
+.random-pick-container .quick-buttons { width: 100%; }
+.random-pick-container .quick-pick-btn { flex: 1 1 0; min-height: 50px; padding: 6px 4px; }
+.random-pick-container #clearSelectionBtn { flex: 0 0 44px; display: flex; align-items: center; justify-content: center; }
 
-.quick-pick-collapse-btn[aria-expanded="false"] .qp-arrow {
-  transform: rotate(180deg);
-}
+.more-options { width: 100%; box-sizing: border-box; margin: 8px 0; border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; }
+.more-options summary { min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--text-primary); font-size: 14px; cursor: pointer; list-style: none; }
+.more-options summary::-webkit-details-marker { display: none; }
+.more-options summary::after { content: '▼'; margin-left: auto; font-size: 11px; color: var(--text-muted); }
+.more-options[open] summary::after { content: '▲'; }
+.more-options small { font-size: 12px; color: var(--text-muted); }
+.more-options .toggle-row { justify-content: center; }
+#pickOwn { flex: none; }
+.pick-in { display: flex; flex-direction: column; align-items: center; padding-bottom: 10px; }
+#totalCardsLabel { margin-bottom: 10px; text-align: center; }
+#cardList { min-height: 170px; }   /* or the open options squeeze it to nothing */
+#cardList:empty { display: none; }
 
 .quick-pick-btn {
   padding: 8px 12px;
@@ -1075,7 +1078,8 @@ body.big-card-active .big-card-initials {
 /* New Game button glows red when enabled */
 #newGameBtn:not(:disabled) {
   
-  animation: glowPulse 1s infinite ease-in-out;
+  animation: glowPulse 1s 5 steps(6);   /* then the steady glow, which costs almost nothing */
+  box-shadow: 0 0 12px #ff3333;
 }
 
 @keyframes glowPulse {
@@ -1087,7 +1091,8 @@ body.big-card-active .big-card-initials {
 
 /* Confirm selection pulses when max cards selected */
 #confirmSelectionBtn.pulse {
-  animation: confirmPulse 0.8s infinite ease-in-out;
+  animation: confirmPulse 0.8s 6 steps(6);   /* then the steady glow */
+  box-shadow: 0 0 12px #ff5555;
   background-color: #ff6666;
 }
 
@@ -1203,6 +1208,16 @@ input:disabled + .slider { opacity: 0.4; cursor: not-allowed; }
   cursor: default;
 }
 .share-qr-btn:not(:disabled):active { background: #2a5a2a; }
+
+/* Small round and ✕ buttons: a bigger area to tap, same look */
+.info-icon, .player-home-btn, .initials-clear-btn { position: relative; }
+.info-icon::before, .player-home-btn::before, .initials-clear-btn::before,
+#cancelSelectionBtn::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+#cancelSelectionBtn::before { inset: -14px; }
 
 /* QR button in top bar — same size as themeBtn */
 #qrBtn {
@@ -1512,6 +1527,8 @@ body.big-card-active .big-card-share-code {
   flex-shrink: 0;
 }
 
+/* The small ? after a label: its rule in help-popup.css is broken, so it is hidden here */
+body.help-dots-hidden .help-dot { display: none !important; }
 /* Hints hidden: the way to bring them back is a proper button, not the small grey link */
 body.help-dots-hidden .help-dots-toggle {
   display: flex;

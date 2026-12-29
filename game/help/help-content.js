@@ -18,12 +18,16 @@ window.helpContent = {
   caller_player_cards: {
     title: 'Select Cards',
     body: [
-      'Opens the <strong>Select Cards</strong> panel where you can load player cards into AutoCheck.',
-      'Use the <strong>Player codes</strong> section to add players by their share code (e.g. K4T-2BXQ). Tap <strong>+ Add</strong> or scan their QR code with the camera button. Their cards are automatically selected and locked.',
-      'If two players share the same card, both entries turn red and a clash warning appears.',
-      'You can also manually select cards from the list for physical card holders.'
+      'Add the players here before you start, so AutoCheck can watch their cards. Use any mix of these:'
     ],
-    image: 'share-code-flow.png'
+    list: [
+      '<strong>Deal cards to phones</strong>: the easiest way. Each player scans or types a code once and gets new cards every game.',
+      '<strong>Add player manually</strong>: for printed cards, and for players who picked their own cards. Scan or type their code.',
+      '<strong>Player codes</strong>: everyone in the game. Tap a player to edit them.',
+      '<strong>Pick cards by hand</strong>: tap card numbers in a list.',
+      '<strong>Options</strong>: tap to open. AutoCheck, Confirm Win and which wins to look for.',
+      '<strong>Start over</strong>: removes all players and goes back to game 1. <strong>Clear All</strong> only clears the cards.'
+    ]
   },
 
   caller_confirm_win: {
@@ -42,8 +46,8 @@ window.helpContent = {
     body: [
       'AutoCheck automatically checks all loaded player cards against every number that is called.',
       'When a winning pattern is detected — a line, two lines, or full house — the matching numbers highlight yellow on the bingo grid, and the win is announced (or queued for confirmation).',
-      'AutoCheck is <strong>locked once a game starts</strong> — it cannot be toggled mid-game.',
-      'Requires player cards to be loaded via the <strong>Select Cards</strong> button before starting.'
+      'AutoCheck is <strong>locked once a game starts</strong> — it cannot be toggled mid-game. It comes on by itself when you deal cards to phones, unless you have turned it off.',
+      'It needs player cards, added with the <strong>Select Cards</strong> button before starting.'
     ],
     image: 'autocheck-flow.png'
   },
@@ -59,15 +63,37 @@ window.helpContent = {
     image: 'autocheck-first.png'
   },
 
+  caller_add_player: {
+    title: 'Add Player Manually',
+    body: [
+      'For players who already have cards: on a printed sheet, or picked in their own app.',
+      'Tap <strong>Scan their code</strong>. Turn a printed sheet over and scan the big code on the back. The small one on the front is the batch code. In the app, the player taps the QR button at the top of Player Cards. Add their initials, then <strong>Scan next</strong> opens the camera again.',
+      'No camera? Type the code (like <strong>ABC-1234</strong>) and tap Add.',
+      'Tap the heading to fold this away. It stays that way next time.'
+    ],
+    image: 'share-code-flow.png'
+  },
+
   caller_player_codes: {
     title: 'Player Codes',
     body: [
-      'The Player Codes section lets you load cards directly from players using their <strong>share code</strong>.',
-      'Each player opens the BingoNingo Player Cards app, picks their cards, and shares their unique code with you. Enter it here or scan their QR code.',
-      'Loaded player cards are <strong>automatically selected and locked</strong> — they cannot be deselected individually, only by removing that player entry.',
-      'If two players have the same card in common, a clash warning appears and both entries are highlighted in red.'
+      'Everyone in the game, one line each: their name, where their cards came from, and their card numbers. Tap a player to see their QR code, change their cards or initials, or remove them.',
+      'Removed a player by mistake? Tap Undo straight away. For a dealt player you can also type or scan their code later, under Add player manually (like <strong>K7M2-P2</strong>) and they are back with the same cards.',
+      'If two players have the same card, it turns red and you can fix it from the warning.',
+      'During a game this button shows the codes again, for a player who has lost their cards.'
     ],
     image: 'share-code-flow.png'
+  },
+
+  caller_deal_cards: {
+    title: 'Deal Cards to Phones',
+    body: [
+      'Gives each player their cards from your phone. Choose how many cards each, then show the first player the code. They scan it, or tap <strong>New Game</strong> in Player Cards and type it.',
+      'Tap <strong>Next player</strong> for the next code. Fill in who it is for before they scan, so you can see who has won. Tap <strong>Done</strong> when everyone has a code.',
+      'For the next game nobody needs a new code: you set up game 2, and players tap their own <strong>Game</strong> button and choose game 2.',
+      'Some people on printed cards? Switch on <strong>Some players have printed cards</strong> and use the batch last printed on this device, or scan or type the batch code from the newest sheet. Phones then never get a card that is on paper.',
+      'Nothing is sent between the phones, so it works without internet once the app is installed.'
+    ]
   },
 
   caller_filter_cards: {
@@ -84,12 +110,14 @@ window.helpContent = {
     title: 'TTS Settings',
     body: [
       'Controls what the Text-to-speech voice reads aloud when a number is called.',
-      'You can enable or disable three items independently:',
+      'You can turn each item on or off:',
     ],
     list: [
       '<strong>Number</strong> — speaks the called number in the UK bingo style (e.g. "eight and two, eighty-eight")',
       '<strong>Bingo Lingo</strong> — speaks the traditional nickname for the number',
-      '<strong>Win State</strong> — announces the win type and card number when a win is detected (e.g. "Line, Card 42")'
+      '<strong>Win State</strong> — announces the win type and card number when a win is detected (e.g. "Line, Card 42")',
+      '<strong>Game Start</strong> — says the game number and "Eyes down" when you press Start, and reminds phone players which game to be on. Next waits until it has finished',
+      '<strong>Check Card</strong> — says the result when you check a card (e.g. "No win yet"). Off to begin with'
     ],
     // IMAGE SUGGESTION: a screenshot or diagram showing the TTS items list with up/down arrows
     image: 'tts-settings.png'
@@ -132,7 +160,7 @@ caller_start: {
     title: 'Start',
     body: [
       'Starts a new game. A confirmation screen appears first, summarising your current setup — cards selected, AutoCheck status, AutoCheck 1st tiers, and Confirm Win status.',
-      'Once started, <strong>AutoCheck</strong> and the loaded player cards are locked for the duration.',
+      'You can switch AutoCheck and Confirm Win on or off there. Once started, they and the player cards are locked until the game ends.',
       'The number grid resets and the called numbers strip clears.',
       'Keyboard shortcut: <strong>S</strong>'
     ],
@@ -142,8 +170,9 @@ caller_start: {
   caller_end: {
     title: 'End Game',
     body: [
-      'Ends the current game and resets everything — called numbers, win states, and loaded player cards are all cleared.',
-      'You will be prompted to confirm before the game ends.',
+      'Ends the game and clears the called numbers. You are asked to confirm first.',
+      'Then tap <strong>Set up Game 2</strong> (the Select Cards button) for the next game. Players with dealt cards stay in and get new cards. For players with printed cards, scan their new cards, or tap <strong>Reuse the same cards</strong> if theirs are laminated. If everyone picked their own cards, add them again.',
+      'The game number goes up by one. Tap it on the main screen to change it.',
       'Keyboard shortcut: <strong>E</strong>'
     ]
   },
@@ -199,16 +228,28 @@ caller_start: {
   player_new_game: {
     title: 'New Game',
     body: [
-      'Starts a new game session. This reveals the card selection area where you can choose your cards.',
-      'Any previously loaded cards are cleared. Steps 1–4 are shown on screen to guide you through setup.'
+      'Two ways to get your cards:'
+    ],
+    list: [
+      '<strong>Join the host\'s game</strong>: scan or type the code on the host\'s phone, like K7M2-P2. Your cards appear at once.',
+      '<strong>Pick my own cards</strong>: choose cards yourself, then show the host your share code.'
     ]
   },
 
   player_end_game: {
     title: 'End Game',
     body: [
-      'Ends your current game and clears all your cards and progress.',
-      'Use this when the caller announces the game is over, or if you want to start fresh with different cards.'
+      'Ends the game on your phone when the host says it is over.',
+      'If the host dealt your cards, tap <strong>New Game</strong> and choose the next game number to get new ones. You don\'t need a new code.'
+    ]
+  },
+
+  player_join: {
+    title: 'Join the Host\'s Game',
+    body: [
+      'Scan the code on the host\'s phone, or type it here, like <strong>K7M2-P2</strong>. You get your cards at once, and AutoCheck on the host\'s phone already knows them.',
+      'For the next game, tap your <strong>Game</strong> button and choose the number the host tells you. Your marks are kept if you go back to an earlier game.',
+      'Big Card Mode needs a one-card code. Ask the host for one.'
     ]
   },
 
@@ -238,8 +279,8 @@ caller_start: {
     title: 'Your Share Code',
     body: [
       'Your share code is a unique code that identifies your selected cards.',
-      '<strong>Tap it to copy</strong>, then give it to your caller. They enter it into the Player Codes section of BingoNingo Caller to load your cards into AutoCheck.',
-      'Alternatively, the caller can scan your QR code directly using the scan button in the Caller app.',
+      '<strong>Tap it to copy</strong>, then give it to your caller. They add it under Add player manually in Select Cards, so AutoCheck can watch your cards. You don\'t need it if the host dealt your cards.',
+      'Alternatively, the caller can tap <strong>Scan their code</strong> there and scan your QR code.',
       'Your share code changes each time you pick different cards.'
     ],
     image: 'share-code-flow.png'

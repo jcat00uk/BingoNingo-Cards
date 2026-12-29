@@ -1,0 +1,37 @@
+/* The picture guide popup (guide.js) */
+.guide { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; background: #b3141c; color: #1c0f0c; color-scheme: light; }
+.guide[open] { display: flex; flex-direction: column; }
+.guide::backdrop { background: #000; }
+.guide button { font: inherit; font-weight: 700; min-height: 44px; min-width: 44px; border: 0; border-radius: 12px; background: rgba(0,0,0,.28); color: #fff; padding: 6px 14px; cursor: pointer; white-space: nowrap; }
+.guide-tabs button { flex: none; }
+.guide button[aria-current="true"] { background: #fff; color: #b3141c; }
+.guide button:disabled { opacity: .4; cursor: default; }
+.guide-top { display: flex; align-items: center; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 14px 10px; }
+.guide-tabs { flex: 1; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.guide-track { flex: 1; min-height: 0; display: flex; align-items: center; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px; scroll-padding: 0 20px; scrollbar-width: none; }
+.guide-tabs::-webkit-scrollbar, .guide-track::-webkit-scrollbar { display: none; }
+.guide figure { flex: 0 0 min(100%, 440px, max(260px, 88dvh - 250px)); max-height: 100%; overflow-y: auto; scroll-snap-align: start; border: 4px solid #1c0f0c; border-radius: 14px; background: #fff; }
+.guide figure img { display: block; width: 100%; height: auto; }
+.guide figcaption { padding: 12px 14px; border-top: 4px solid #1c0f0c; display: grid; gap: 8px; font-size: 16px; line-height: 1.4; text-align: left; }
+.guide figcaption p { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+.guide figcaption b { padding: 1px 10px; border-radius: 99px; color: #fff; font-size: 14px; background: #c4161c; }
+.guide .p b { background: #0a6fa8; }
+.guide .b b { background: #8a4b10; }
+@media (max-height: 660px) {
+  .guide figure { flex-basis: min(100%, 440px, max(230px, 100vh - 300px)); }
+  .guide figcaption { font-size: 14px; padding: 8px 10px; gap: 6px; line-height: 1.3; }
+  .guide figcaption b { font-size: 12px; }
+}
+@media (max-height: 520px) {   /* a phone on its side: the words go beside the picture */
+  .guide figure { flex-basis: min(100%, calc((100vh - 136px) * 1.12 + 290px)); display: grid; grid-template-columns: calc((100vh - 136px) * 1.12) minmax(0, 1fr); }
+  .guide figcaption { border-top: 0; border-left: 4px solid #1c0f0c; align-content: center; font-size: 15px; }
+  .guide-top, .guide-end { padding-block: 6px; }
+}
+.guide-end { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 10px 14px max(14px, env(safe-area-inset-bottom)); color: #fff; font-weight: 700; }
+.guide-end span { min-width: 96px; text-align: center; font-variant-numeric: tabular-nums; }
+.guide * { box-sizing: border-box; margin: 0; }
+.guide { margin: 0; padding: 0; box-sizing: border-box; }
+.guide-top .guide-x { padding: 0; }
+.guide figure img { max-width: none; }
+.guide-track:focus { outline: none; }
+.guide button:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }

@@ -1,6 +1,46 @@
 window.CHANGELOG = {
 
-  '20261227-110851': {
+  '20261229-165221': {
+    changes: [
+      { tag: 'new', text: 'How it works: watch a one-minute video, or open the picture guide', editions: 'all' },
+      { tag: 'new', text: 'Print Cards: Batch code card adds a page with the batch code in a card-sized box, to laminate and keep with your cards', editions: 'full' },
+      { tag: 'new', text: 'Deal cards: in Select Cards, tap Deal cards to phones and show each player a code. They get their cards at once, and new cards every game without another code', editions: 'full' },
+      { tag: 'new', text: 'Deal cards works alongside printed cards: type the batch code and nobody on a phone gets a card that is on paper', editions: 'full' },
+      { tag: 'new', text: 'Next game with printed cards: scan each player\'s new cards one after another. Names are kept, and the app asks before using a sheet again. Laminated cards? Tap Reuse the same cards', editions: 'full' },
+      { tag: 'update', text: 'Select Cards: the long card list is folded into Pick cards by hand', editions: 'full' },
+      { tag: 'new', text: 'New Game is simpler: scan or type the host\'s code to join, or open Pick my own cards. Tap the Game button to change game; your marks are kept', editions: 'all' },
+      { tag: 'new', text: 'Print Cards: a small batch QR code at the bottom of each sheet, with the batch code beside it, to scan instead of typing', editions: 'full' },
+      { tag: 'new', text: 'Player codes: one line per player showing where their cards came from. Tap one for their QR code and details, and tap the code to copy it', editions: 'full' },
+      { tag: 'new', text: 'During a game Select Cards becomes Player Codes, so you can show a player their code again if they lose their cards', editions: 'full' },
+      { tag: 'new', text: 'Took a dealt player out by mistake? Type or scan their code under Add player manually and they are back with the same cards', editions: 'full' },
+      { tag: 'new', text: 'Player codes: tap a player and Change cards to swap their cards. You are warned if a code has fewer cards than they had, like the small one-card code on a printed sheet', editions: 'full' },
+      { tag: 'update', text: 'Select Cards: Confirm is now a big Done button that stays at the bottom and says how many players are in', editions: 'full' },
+      { tag: 'update', text: 'Select Cards: Options starts folded, so your players are easier to see. Tap it to open; it stays the way you leave it', editions: 'full' },
+      { tag: 'update', text: 'Add player manually: a clear place to scan or type the code from a printed sheet or a player\'s app. After each scan, add the initials and scan the next one', editions: 'full' },
+      { tag: 'update', text: 'Removed a player? You can undo it for a few seconds', editions: 'full' },
+      { tag: 'update', text: 'Select Cards: closing with ✕ asks before it throws away players you have just added', editions: 'full' },
+      { tag: 'update', text: 'Ready to start: shows the game number, and warns if a player has no cards scanned', editions: 'full' },
+      { tag: 'new', text: 'Players still set up from another day? You are asked to carry on or start over', editions: 'full' },
+      { tag: 'new', text: 'Start over in Select Cards removes all players and goes back to game 1', editions: 'full' },
+      { tag: 'new', text: 'Every game has a number, on the caller screen and on the TV. It counts up by itself; tap it to change it', editions: 'full' },
+      { tag: 'new', text: 'The voice says the game number and Eyes down when you start, and reminds phone players which game to be on. Turn it off with Game Start in TTS settings', editions: 'full' },
+      { tag: 'fix', text: 'Quick Pick with printed cards left out: if one of your cards was printed you now get a new set, not one card fewer', editions: 'all' },
+      { tag: 'new', text: 'Initials can have numbers after the first letter, like JC1. Enter closes the keyboard', editions: 'all' },
+      { tag: 'update', text: 'Ready to start: turn AutoCheck and Confirm Win on or off right there', editions: 'full' },
+      { tag: 'new', text: 'New guided tours: host a game and join a game, plus short extras for printed cards, picking your own cards and Big Card Mode. Find them in How it works', editions: 'full' },
+      { tag: 'new', text: 'New guided tours: join a game, pick your own cards and Big Card Mode. Find them in How it works', editions: 'free' },
+      { tag: 'fix', text: 'Big Card Mode: your marked numbers are kept when the app restarts', editions: 'all' },
+      { tag: 'fix', text: 'Select Cards: closing with ✕ no longer loses players\' initials', editions: 'full' },
+      { tag: 'fix', text: 'The called number and the newest number in the strip now fit when your phone uses large text', editions: 'full' },
+      { tag: 'fix', text: 'Scanning printed cards: with several QR codes in view, the one nearest the middle is used', editions: 'full' },
+      { tag: 'update', text: 'Glowing buttons pulse for a few seconds and then stay lit, which is much easier on the battery', editions: 'all' },
+      { tag: 'fix', text: 'Hide feature hints now hides every small ?, including the ones next to labels', editions: 'all' },
+      { tag: 'update', text: 'Check Card is easier to read when it is switched off', editions: 'full' },
+      { tag: 'update', text: 'Small buttons are easier to tap, and the ? hints no longer cover the icons', editions: 'all' }
+    ]
+  },
+
+  '20261227-110643': {
     changes: [
       { tag: 'new', text: 'Print Cards is new: much bigger numbers, shaded empty squares, cut lines, your event name on every card, A4 or US Letter, and an ink saver', editions: 'full' },
       { tag: 'new', text: 'New card sheets: 4 large print, 12 in threes, 18 and 24 cards (18 replaces 20). Type how many players you have and the app works out the pages', editions: 'full' },

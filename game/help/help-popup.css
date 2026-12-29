@@ -27,6 +27,16 @@
   z-index: 10;
 }
 
+/* Icon buttons: the badge sits on the top corner, outside the icon */
+#themeBtn.help-available::after,
+#qrBtn.help-available::after {
+  top: -5px;
+  right: -5px;
+  bottom: auto;
+  background: #5b6b85;
+  color: #fff;
+}
+
 /* Variant for light backgrounds (printCards page) */
 .help-available.light-bg::after {
   background: rgba(80, 110, 160, 0.30);

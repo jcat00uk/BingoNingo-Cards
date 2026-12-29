@@ -10,6 +10,9 @@
 
 .tut-root, .tut-root * { box-sizing: border-box; }
 
+/* Messages pop up at the bottom, often over the caption's buttons */
+body:has(> .tut-root) #toastContainer { z-index: 29000 !important; }
+
 /* Invisible strips that block interaction with everything outside the spotlight */
 .tut-shield {
   position: fixed;
@@ -44,6 +47,9 @@
 }
 
 .tut-caption-text { margin-bottom: 10px; }
+
+.tut-more { display: flex; flex-wrap: wrap; gap: 6px; }
+.tut-more:not(:empty) { margin-bottom: 10px; }
 
 .tut-controls {
   display: flex;
@@ -109,7 +115,7 @@
   padding: 6px 0;
 }
 
-/* "▶ Watch Tutorial" button at the top of the i popovers */
+/* The tours at the top of the i popovers */
 .tut-watch-btn {
   display: block;
   width: 100%;
@@ -121,7 +127,12 @@
   border-radius: 8px;
   font-size: 13px;
   cursor: pointer;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
 }
+.tut-watch-btn small { color: var(--text-muted, #aaa); }
+.tut-watch-btn + .tut-watch-btn { margin-top: -4px; }
 
 /* ── Interactive tour additions ── */
 

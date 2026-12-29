@@ -220,7 +220,7 @@
     // Ad dismissed: record timestamp and increment session count here,
     // not at show-time, because showInterstitial() resolving only means
     // the call was accepted — not that the ad was actually displayed.
-    plugin.addListener('interstitialAdOpened', function() {
+    plugin.addListener('interstitialAdShowed', function() {
       _adReady = false;
       sessionStorage.removeItem(SS_KEY_AD_READY);
       if (window.Analytics) window.Analytics.adShown();
@@ -335,7 +335,7 @@
     var now = Date.now();
 
     if (!activityCount || activityCount < 1) return;           // nothing happened
-    if (!gameStart || (now - gameStart) < MIN_DURATION_MS) return; // < 90s played
+    if (!gameStart || (now - gameStart) < MIN_DURATION_MS) return; // too short a game
 
     if (_adsHeld) { _heldAdDue = true; return; }   // Big Screen: wait for Exit (holdAds(false))
     showIfAllowed();
@@ -344,7 +344,7 @@
   // Cooldown + session cap, then show. Split from maybeShowAd so a held ad re-checks them on release.
   function showIfAllowed() {
     var now = Date.now();
-    // 30-min cooldown between ads
+    // Cooldown between ads
     var lastAd = parseInt(localStorage.getItem(KEY_LAST_AD) || '0', 10);
     if (lastAd && (now - lastAd) < COOLDOWN_MS) return;
 

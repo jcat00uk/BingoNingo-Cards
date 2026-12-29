@@ -89,6 +89,11 @@
     </div>
 
     <div class="menu-sheet-body" id="howItWorksBody" data-title="How it works" hidden>
+    <!-- The video opens in YouTube. The picture guide is a popup (guide/), so it works offline. -->
+    <div class="tour-row how-watch">
+      <a class="tour-btn" id="howVideoBtn" href="https://youtu.be/lsivtDN96b0" target="_blank" rel="noopener">▶ Watch the video</a>
+      <button class="tour-btn" id="pictureGuideBtn">Picture guide</button>
+    </div>
     <ol class="how-steps">
       <li id="howStepCaller">
         <span class="how-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span>
@@ -111,15 +116,23 @@
     <div class="how-hint-row">
       <span class="how-hint-dot">?</span>
       <span class="how-hint-text">Press and hold anything with a ? for help</span>
-      <span class="how-hint-text how-hint-off">The ? hints are hidden. Show them to press and hold buttons for help.</span>
+      <span class="how-hint-text how-hint-off">The ? hints are hidden. You can still press and hold buttons for help.</span>
     </div>
     <button class="help-dots-toggle"></button>
 
     <!-- Tutorial replay — wired in startmenu.js; caller button hidden in free edition -->
     <div id="tutReplayRow" class="tour-row">
-      <button id="replayCallerTutorialBtn" class="tour-btn">▶ Caller tour</button>
-      <button id="replayPlayerTutorialBtn" class="tour-btn">▶ Player tour</button>
+      <button id="replayCallerTutorialBtn" class="tour-btn" data-tour="Bingocaller.html?tour=host">▶ Host a game</button>
+      <button id="replayPlayerTutorialBtn" class="tour-btn" data-tour="playgame.html?tour=join">▶ Join a game</button>
     </div>
+    <p class="how-step-text tour-more-title">Short extra tours</p>
+    <div class="tour-row tour-extras">
+      <button class="tour-btn" data-tour="Bingocaller.html?tour=printed">Printed cards</button>
+      <button class="tour-btn" data-tour="Bingocaller.html?tour=own">Players with their own cards</button>
+      <button class="tour-btn" data-tour="playgame.html?tour=pick">Pick your own cards</button>
+      <button class="tour-btn" data-tour="playgame.html?tour=big">Big Card Mode</button>
+    </div>
+    <p id="tourFullNote" class="how-step-text tour-more-title" hidden>Hosting a game needs the full BingoNingo app.</p>
     </div>
 
     <div class="menu-sheet-body friends-body" id="playFriendsBody" data-title="Play with friends" hidden>
@@ -164,6 +177,7 @@
 <script src="help/help-popup.js?v=.0.0" defer></script>
 <script src="version.js?v=.0.0" defer></script>
 <script src="capacitor.js" defer></script>
+<script src="playtest-log.js?v=.0.0"></script>
 <script src="analytics.js?v=.0.0"></script>
 <script src="admob-manager.js?v=.0.0"></script>
 <script src="ad-debug-panel.js?v=.0.0"></script>

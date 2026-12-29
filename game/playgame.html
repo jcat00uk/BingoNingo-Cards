@@ -7,6 +7,7 @@
   <script src="tour-sandbox.js?v=.0.0"></script>
   <script>!function(){var r=document.documentElement,bg='#121212';try{var t=JSON.parse(localStorage.getItem('bingoningo_theme_active'));if(t&&typeof t==='object'){Object.keys(t).forEach(function(k){r.style.setProperty(k,t[k]);});if(t['--bg-page'])bg=t['--bg-page'];}}catch(e){}r.style.backgroundColor=bg;}();</script>
   <link rel="stylesheet" href="playercard.css?v=.0.0">
+  <link rel="stylesheet" href="deal.css?v=.0.0">
   <script>
     function setRealVh(){document.documentElement.style.setProperty('--real-vh',window.innerHeight+'px');}
     setRealVh();
@@ -27,9 +28,15 @@
     <div id="infoPopover" class="popover">
       <div class="arrow"></div>
       <h4>How to Play</h4>
-      <button id="watchTutorialBtn" class="tut-watch-btn">▶ Watch Tutorial</button>
+      <div id="tourList">
+            <a class="tut-watch-btn" href="playgame.html?tour=join">▶ Tour: join a game <small>1 min</small></a>
+            <a class="tut-watch-btn" href="playgame.html?tour=pick">▶ Tour: pick your own cards <small>1 min</small></a>
+            <a class="tut-watch-btn" href="playgame.html?tour=big">▶ Tour: Big Card Mode <small>1 min</small></a>
+          </div>
       <ul>
-        <li>Click <strong>New Game</strong> to start a new game.</li>
+        <li>Tap <strong>New Game</strong>, then scan the code on the host's phone or type it (like <strong>K7M2-P2</strong>). Your cards appear at once.</li>
+        <li>For the next game, tap your <strong>Game</strong> button and choose the number the host tells you. You don't need a new code.</li>
+        <li><strong>Picking your own cards instead?</strong> Tap New Game and open <strong>Pick my own cards</strong>. The next tips are for that.</li>
         <li>Use the <strong>Quick Pick</strong> buttons to automatically pick 1, 2, or 3 cards. <strong>Quick Pick 2</strong> and <strong>Quick Pick 3</strong> always pick cards with no repeated numbers between them.</li>
         <li>Enable <strong>Big Card Mode</strong> (below the total cards count) before selecting a card to lock to a single large card display. In Big Card Mode only 1 card can be selected — Quick Pick 2 and 3 are disabled. On mobile, the card switches to landscape for easier reading.</li>
         <li>Once you have selected cards, tap <strong>Check Cards</strong> to see your share code and QR code — show or read these to your caller so they can load your cards into AutoCheck.</li>
@@ -214,15 +221,31 @@
 <!-- Card selection area -->
 <div id="cardSelectionWrapper" style="display:none;">
   <button id="cancelSelectionBtn" title="Cancel" style="position:absolute;top:10px;right:12px;background:none;border:none;color:#888;font-size:20px;cursor:pointer;padding:0;line-height:1;z-index:10;">✕</button>
-  <div><span id="pickPromptLabel">Pick up to 3 cards:</span></div>
-  <div id="totalCardsLabel">Total Cards: 0</div>
-  <div id="initialsRow" class="initials-row">
-    <span class="initials-label">Your initials</span>
-    <div class="initials-input-wrap">
-      <input type="text" id="playerInitialsInput" maxlength="3" placeholder="e.g. JBC" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
-      <button type="button" id="clearInitialsBtn" class="initials-clear-btn" aria-label="Clear initials" style="display:none;">✕</button>
+  <!-- Deal cards: join with the caller's code (deal-player.js) -->
+  <div id="dealJoin" class="deal-join">
+    <label for="dealJoinCode" id="dealJoinLabel">Join the host's game</label>
+    <button type="button" id="dealScanBtn" class="deal-btn go" hidden></button>
+    <p id="dealOr" class="pick-or"><span>or type the code</span></p>
+    <div class="deal-row">
+      <input type="text" id="dealJoinCode" class="deal-input" placeholder="K7M2-P2" maxlength="20" aria-describedby="dealJoinMsg" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+      <button type="button" id="dealJoinBtn" class="deal-btn go">Join</button>
     </div>
-    <span class="initials-optional-note">(optional)</span>
+    <p id="dealJoinMsg" class="deal-msg" role="status"></p>
+  </div>
+  <!-- Opens by itself for people who pick their own cards (playercard.js) -->
+  <details id="pickOwn" class="more-options">
+  <summary>Pick my own cards <small id="pickPromptLabel">up to 3 cards</small></summary>
+  <div class="pick-in">
+  <div class="random-pick-container" id="randomPickContainer">
+    <span id="quickPickLabel">Quick Pick</span>
+    <div class="quick-buttons">
+      <button class="quick-pick-btn" id="clearSelectionBtn" data-count="0" title="Reset selection" aria-label="Clear my cards">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display:block;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button class="quick-pick-btn" data-count="1">1 card</button>
+      <button class="quick-pick-btn enabled-glow" data-count="2">2 cards</button>
+      <button class="quick-pick-btn enabled-glow" data-count="3">3 cards</button>
+    </div>
   </div>
 
   <div class="toggle-row" id="bigCardToggleRow">
@@ -235,6 +258,17 @@
   </div>
   <div id="bigCardModeHint" class="selection-toggle-hint" style="display:none;">Screen will switch to landscape rotation when your card selection is confirmed.</div>
 
+  <div id="initialsRow" class="initials-row">
+    <span class="initials-label">Your initials</span>
+    <div class="initials-input-wrap">
+      <input type="text" id="playerInitialsInput" maxlength="3" enterkeyhint="done" placeholder="e.g. JBC" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+      <button type="button" id="clearInitialsBtn" class="initials-clear-btn" aria-label="Clear initials" style="display:none;">✕</button>
+    </div>
+    <span class="initials-optional-note">(optional)</span>
+  </div>
+
+  <details id="moreOptions" class="more-options">
+  <summary>More options <small id="moreState"></small></summary>
   <!-- Mixed games: leaves the cards on printed sheets out of Quick Pick and the list -->
   <div class="toggle-row" id="printedRow">
     <label class="switch" for="printedToggle">
@@ -244,27 +278,13 @@
     <label for="printedToggle" id="printedLabel" style="font-size:13px;color:#aaa;cursor:pointer;">Some players have printed cards</label>
   </div>
   <div id="printedBox" class="printed-box" style="display:none;">
-    <label for="printedCode">Type the batch code from any card printed with BingoNingo</label>
+    <label for="printedCode">Batch code from any card printed with BingoNingo</label>
     <div class="printed-row">
       <input type="text" id="printedCode" placeholder="K7M2-28" aria-describedby="printedMsg" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+      <button type="button" id="printedScanBtn" hidden></button>
       <button type="button" id="printedClear" aria-label="Clear code">✕</button>
     </div>
     <div id="printedMsg" role="status"></div>
-  </div>
-
-  <button class="quick-pick-collapse-btn" id="quickPickCollapseBtn" aria-expanded="true">
-    <span id="quickPickLabel">Quick Pick Random Cards</span>
-    <span class="qp-arrow">▲</span>
-  </button>
-  <div class="random-pick-container" id="randomPickContainer">
-    <div class="quick-buttons">
-      <button class="quick-pick-btn" id="clearSelectionBtn" data-count="0" title="Reset selection">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display:block;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-      </button>
-      <button class="quick-pick-btn" data-count="1">1</button>
-      <button class="quick-pick-btn enabled-glow" data-count="2">2</button>
-      <button class="quick-pick-btn enabled-glow" data-count="3">3</button>
-    </div>
   </div>
 
   <div class="toggle-row">
@@ -289,6 +309,8 @@
       <button id="clearSearchBtn" title="Clear search">✖</button>
     </div>
   </div>
+  <div id="totalCardsLabel">Total Cards: 0</div>
+  </details>
 
   <div id="cardList"></div>
 
@@ -297,9 +319,12 @@
   </div>
 
   <button id="confirmSelectionBtn">Check Cards</button>
+  </div>
+  </details>
 </div>
 
 <!-- Bingo cards display -->
+<div id="dealBar" class="deal-bar" hidden></div>
 <div id="cardsWrapper"></div>
 <div id="doubleTapHint" class="double-tap-hint" style="display:none;">Double-tap or hold to undo a marked number</div>
 
@@ -317,6 +342,7 @@
 <script src="sharecode.js?v=.0.0" defer></script>
 <script src="version.js?v=.0.0" defer></script>
 <script src="capacitor.js" defer></script>
+<script src="playtest-log.js?v=.0.0"></script>
 <script src="analytics.js?v=.0.0"></script>
 <script src="admob-manager.js?v=.0.0" defer></script>
 <script src="ad-debug-panel.js?v=.0.0" defer></script>
@@ -330,7 +356,10 @@
 <script src="stats.js?v=.0.0" defer></script>
 <script src="cardindex.js?v=.0.0" defer></script>
 <script src="print-sheet.js?v=.0.0" defer></script>
+<script src="deal-core.js?v=.0.0" defer></script>
 <script src="playercard.js?v=.0.0" defer></script>
+<script src="qr-scan.js?v=.0.0" defer></script>
+<script src="deal-player.js?v=.0.0" defer></script>
 <script src="back-handler.js?v=.0.0" defer></script>
 
 <script>
@@ -338,6 +367,7 @@ window.addEventListener('DOMContentLoaded', function () {
   if (typeof initHelpSystem !== 'function') return;
   initHelpSystem([
     { id: 'newGameBtn',             key: 'player_new_game',           type: 'button' },
+    { id: 'dealJoinLabel',          key: 'player_join',               type: 'label'  },
     { id: 'endGameBtn',             key: 'player_end_game',           type: 'button' },
     { id: 'qrBtn',                  key: 'player_qr_code',            type: 'button' },
     { id: 'themeBtn',               key: 'player_theme',              type: 'button' },
@@ -351,16 +381,14 @@ window.addEventListener('DOMContentLoaded', function () {
 
 <script>
 window.addEventListener('DOMContentLoaded', function () {
-  // Interactive tour — runs in a sandbox of this same page (?tour=1, see tour-sandbox.js).
-  // "Watch tutorial" navigates there; first run offers the tour instead of auto-starting it.
-  var TOUR_URL = 'playgame.html?tour=1';
+  // Interactive tour — runs in a sandbox of this same page (?tour=…, see tour-sandbox.js).
+  // The links under i go there; first run offers the main tour instead of auto-starting it.
+  var TOUR_URL = 'playgame.html?tour=join';
   var pop = document.getElementById('infoPopover');
-  var watchTutBtn = document.getElementById('watchTutorialBtn');
 
   if (window.TOUR_MODE) {
     // Sandbox: start the guided steps (everything here is in-memory; Exit tour reloads the real page)
     if (pop) pop.classList.remove('show');
-    if (watchTutBtn) watchTutBtn.style.display = 'none';
     // Wait for load + a beat so viewport scaling has settled before measuring targets
     window.addEventListener('load', function () {
       setTimeout(function () {
@@ -374,16 +402,11 @@ window.addEventListener('DOMContentLoaded', function () {
     return;
   }
 
-  if (watchTutBtn) {
-    watchTutBtn.addEventListener('click', function () {
-      if (typeof playerTutorialSteps === 'undefined') return;
-      window.location.href = TOUR_URL;
-    });
-  }
-  if (typeof playerTutorialSteps !== 'undefined' && !localStorage.getItem('bingoningo_player_tutorial_seen')) {
+  var joining = window.DealPlayer && window.DealPlayer.fromLink;   // came to play: ask another time
+  if (!joining && typeof playerTutorialSteps !== 'undefined' && !localStorage.getItem('bingoningo_player_tutorial_seen')) {
     window.addEventListener('load', function () {
       setTimeout(function () {
-        if (typeof offerTour === 'function') offerTour({ url: TOUR_URL, seenKey: 'bingoningo_player_tutorial_seen' });
+        if (typeof offerTour === 'function') offerTour({ url: TOUR_URL, seenKey: 'bingoningo_player_tutorial_seen', hintKey: 'bingoningo_tour_hint_join', text: 'Take a 1-minute tour of joining a game.' });
       }, 600);
     });
   }
