@@ -157,7 +157,19 @@
     document.body.style.overflow = '';
     bodyEl.innerHTML = '';
     currentTarget = null;
+    window.helpClosedAt = Date.now();   // the same tap must not also close what is behind the tip (app.js)
   }
+
+  // Letting go after a hold can count as a click: on the button (a mouse), a label's switch, or whatever is under the
+  // tip. That click does nothing.
+  var held = false;
+  window.addEventListener('pointerdown', function () { held = false; }, true);
+  window.addEventListener('click', function (e) {
+    if (!held || !e.isTrusted) return;
+    held = false;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
 
   // ── LONG PRESS WIRING ──────────────────────────────────────
   function attachLongPress(el, key) {
@@ -175,6 +187,7 @@
         if (!moved) {
           currentTarget = el;
           triggerVibrate(30);
+          held = true;
           openPopup(key);
         }
       }, LONG_PRESS_MS);

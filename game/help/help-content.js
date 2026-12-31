@@ -26,7 +26,7 @@ window.helpContent = {
       '<strong>Player codes</strong>: everyone in the game. Tap a player to edit them.',
       '<strong>Pick cards by hand</strong>: tap card numbers in a list.',
       '<strong>Options</strong>: tap to open. AutoCheck, Confirm Win and which wins to look for.',
-      '<strong>Start over</strong>: removes all players and goes back to game 1. <strong>Clear All</strong> only clears the cards.'
+      '<strong>Start over</strong>: removes all players and goes back to game 1. <strong>Clear All</strong> removes them too, but keeps the game number.'
     ]
   },
 
@@ -36,7 +36,7 @@ window.helpContent = {
       'When enabled, AutoCheck will <strong>not</strong> immediately announce a win. Instead, a pulsing <strong>Confirm Win</strong> button appears in the bottom row when a winning card is detected.',
       'This gives you time to verify the player\'s card before the win animation fires. Tap <strong>Confirm Win</strong> to accept it.',
       'If <strong>Next</strong> is pressed before confirming, the win opportunity expires silently — the game continues without announcing a win.',
-      'Confirm Win is disabled automatically when <strong>TTS Win State</strong> is active, since TTS handles the win announcement instead.'
+      'With <strong>Win State</strong> on in TTS settings, the win is spoken when you confirm it.'
     ],
 	image: 'confirm-win.png'
   },
@@ -66,9 +66,11 @@ window.helpContent = {
   caller_add_player: {
     title: 'Add Player Manually',
     body: [
-      'For players who already have cards: on a printed sheet, or picked in their own app.',
+      'For players who already have cards: on a QR card or printed sheet, or picked in their own app.',
+      '<strong>QR cards</strong> (from Print Cards): scan each one you give out, in any order. Or scan one, then tap <strong>Pick more QR cards</strong> and tick the numbers of the rest.',
       'Tap <strong>Scan their code</strong>. Turn a printed sheet over and scan the big code on the back. The small one on the front is the batch code. In the app, the player taps the QR button at the top of Player Cards. Add their initials, then <strong>Scan next</strong> opens the camera again.',
       'No camera? Type the code (like <strong>ABC-1234</strong>) and tap Add.',
+      'Everyone needs their own initials. If they are taken, the app suggests others, like AN2.',
       'Tap the heading to fold this away. It stays that way next time.'
     ],
     image: 'share-code-flow.png'
@@ -90,9 +92,95 @@ window.helpContent = {
     body: [
       'Gives each player their cards from your phone. Choose how many cards each, then show the first player the code. They scan it, or tap <strong>New Game</strong> in Player Cards and type it.',
       'Tap <strong>Next player</strong> for the next code. Fill in who it is for before they scan, so you can see who has won. Tap <strong>Done</strong> when everyone has a code.',
+      '<strong>Quick setup</strong> is for several players at once: type everyone\'s initials, then show the codes one after another. <strong>Show dealt codes</strong>, above the player list, brings them back.',
+      'Or print <strong>QR cards for phones</strong> in Print Cards and hand those out: scan them under Add player manually.',
       'For the next game nobody needs a new code: you set up game 2, and players tap their own <strong>Game</strong> button and choose game 2.',
-      'Some people on printed cards? Switch on <strong>Some players have printed cards</strong> and use the batch last printed on this device, or scan or type the batch code from the newest sheet. Phones then never get a card that is on paper.',
+      'Some people on printed cards? Answer <strong>Yes</strong> at the top and use the batch last printed on this device, or scan or type the batch code from the newest sheet. Phones then never get a card that is on paper.',
       'Nothing is sent between the phones, so it works without internet once the app is installed.'
+    ]
+  },
+
+  caller_quick_setup: {
+    title: 'Quick Setup',
+    body: [
+      'Adds several phone players at once. Type each player\'s initials and tap Add, then tap the green button.',
+      'You then see their codes one after another: swipe, or tap <strong>Next</strong>. A ✓ means you have shown that code, not that they have scanned it.',
+      'Close it whenever you like. <strong>Show dealt codes</strong> in Select Cards brings the codes back.'
+    ]
+  },
+
+  caller_deal_qr: {
+    title: 'Scan a QR Card',
+    body: [
+      'For players with a printed QR card for phones. Scan any one of them: that player is added, and the game uses the cards\' batch.',
+      'Then scan the others with <strong>Scan their code</strong>, or tick their numbers with <strong>Pick more QR cards</strong>.'
+    ]
+  },
+
+  caller_deal_printed: {
+    title: 'Printed Cards and Phones',
+    body: [
+      'Tap <strong>Yes</strong> if anyone is playing on paper from Print Cards, and give the batch code. Phones then never get a card that is on paper.',
+      'The code is on your batch code card, in the bottom corner of a sheet and on every card, like <strong>K7M2-28</strong>. Use the newest one. Tap <strong>✓</strong> to lock it in for tonight: it stays if you close this, and QR cards have to be from the same batch.'
+    ]
+  },
+
+  caller_dealt_codes: {
+    title: 'Show Dealt Codes',
+    body: [
+      'Shows the codes of the players you dealt cards to, one after another. Swipe, or tap a name at the top.',
+      'A ✓ means you have shown that code, not that they have scanned it. Players with QR cards or their own cards aren\'t in here.'
+    ]
+  },
+
+  caller_qr_cards: {
+    title: 'QR Cards',
+    body: [
+      'Small printed cards for phone players, made in <strong>Print Cards</strong>. Players scan theirs to get their bingo cards.',
+      'Tap <strong>Scan their code</strong> and scan one of the cards you gave out. This button then lists the rest: tick the numbers you gave out and add them all at once. Tap a player afterwards to add their initials.',
+      'All QR cards in a game must come from the same batch.'
+    ]
+  },
+
+  caller_options: {
+    title: 'Options',
+    body: [
+      'Tap to open. <strong>AutoCheck</strong> watches every player\'s cards for wins, <strong>Confirm Win</strong> lets you check a win before it is announced, and <strong>AutoCheck 1st</strong> chooses which wins you play for.',
+      'Hold any of them for more. It stays open or folded, the way you leave it.'
+    ]
+  },
+
+  caller_hand_pick: {
+    title: 'Pick Cards by Hand',
+    body: [
+      'Tap card numbers in a list, for cards that have no code to scan. AutoCheck watches them too, but they have no player\'s name.',
+      'The list starts folded. The heading says how many you have picked.'
+    ]
+  },
+
+  caller_start_over: {
+    title: 'Start Over and Clear All',
+    body: [
+      '<strong>Start over</strong> removes all players and their codes, and goes back to game 1. Use it for a new evening.',
+      '<strong>Clear All</strong> also takes out every player and card, but keeps the game number.'
+    ]
+  },
+
+  caller_game_number: {
+    title: 'Game Number',
+    body: [
+      'Goes up by itself each time you end a game, and shows on the TV. Tap it between games to change it.',
+      'Phone players tap the <strong>Game</strong> button on their own phone and choose the same number.'
+    ]
+  },
+
+  caller_winners: {
+    title: 'Winners',
+    body: [
+      'Everyone who has won tonight, game by game, with their card and how many calls it took. The <strong>🏆 Winners</strong> button appears under the grid between games, once somebody has won.',
+      'While it is open, the list shows on the TV too. You can share it as text, or clear it.',
+      '<strong>Start over</strong> begins a new list. The winners from before it move to <strong>Earlier games</strong>, and stay off the TV.',
+      'It starts empty the next evening. To hide the button, turn off <strong>Winners list</strong> in ⚙.'
     ]
   },
 
@@ -109,15 +197,17 @@ window.helpContent = {
   caller_tts_settings: {
     title: 'TTS Settings',
     body: [
-      'Controls what the Text-to-speech voice reads aloud when a number is called.',
-      'You can turn each item on or off:',
+      'Controls what the voice says. Turn each item on or off, and drag <strong>⠿</strong> to change the order of the first three:',
     ],
     list: [
       '<strong>Number</strong> — speaks the called number in the UK bingo style (e.g. "eight and two, eighty-eight")',
       '<strong>Bingo Lingo</strong> — speaks the traditional nickname for the number',
-      '<strong>Win State</strong> — announces the win type and card number when a win is detected (e.g. "Line, Card 42")',
+      '<strong>Win State</strong> — says the win and the card number (e.g. "Line, Card 42"): when you confirm it, or straight after the number with Confirm Win off',
+      '<strong>Next Win</strong> — after a win, says what you are playing for next. Needs AutoCheck and Win State. With Confirm Win on, the first tap on Next after a win says it, and the tap after that calls a number',
       '<strong>Game Start</strong> — says the game number and "Eyes down" when you press Start, and reminds phone players which game to be on. Next waits until it has finished',
-      '<strong>Check Card</strong> — says the result when you check a card (e.g. "No win yet"). Off to begin with'
+      '<strong>Check Card</strong> — says the result when you check a card (e.g. "No win yet"). Off to begin with',
+      '<strong>Double tap big number</strong> — during a game, double tap the big number to hear it again',
+      '<strong>Double tap called numbers</strong> — double tap the strip of called numbers to hear the last 2 to 5, or switch it off'
     ],
     // IMAGE SUGGESTION: a screenshot or diagram showing the TTS items list with up/down arrows
     image: 'tts-settings.png'
@@ -144,7 +234,7 @@ window.helpContent = {
     title: 'Auto Call',
     body: [
       'When enabled, the <strong>Next</strong> button is replaced by a three-button cluster: <strong>⏪ slower</strong>, <strong>▶/⏸ play/pause</strong>, and <strong>⏩ faster</strong>.',
-      'Press <strong>▶</strong> to start. Numbers are called automatically at the chosen interval (2 s, 5 s, 10 s, or 20 s). A progress bar fills across the button to show when the next number is due.',
+      'Press <strong>▶</strong> to start. Numbers are called automatically at the chosen interval (3 s, 5 s, 10 s or 20 s). A progress bar fills across the button to show when the next number is due.',
       'Press <strong>⏸</strong> to pause — the bar freezes at its current position and the remaining time is remembered. Pressing <strong>▶</strong> again resumes from exactly where it left off.',
       'Choose your speed in the <strong>Speed</strong> row that appears below the toggle, or use <strong>⏪ / ⏩</strong> during a game.'
     ],
@@ -171,7 +261,7 @@ caller_start: {
     title: 'End Game',
     body: [
       'Ends the game and clears the called numbers. You are asked to confirm first.',
-      'Then tap <strong>Set up Game 2</strong> (the Select Cards button) for the next game. Players with dealt cards stay in and get new cards. For players with printed cards, scan their new cards, or tap <strong>Reuse the same cards</strong> if theirs are laminated. If everyone picked their own cards, add them again.',
+      'Then tap <strong>Set up Game 2</strong> (the Select Cards button) for the next game. Players with dealt cards stay in and get new cards: if nothing has changed, tap <strong>Same players: start game 2</strong>. To add or remove someone, tap <strong>Add or change players</strong>. For players with printed cards, scan their new cards, or tap <strong>Reuse the same cards</strong> if theirs are laminated. If everyone picked their own cards, add them again.',
       'The game number goes up by one. Tap it on the main screen to change it.',
       'Keyboard shortcut: <strong>E</strong>'
     ]
@@ -231,7 +321,7 @@ caller_start: {
       'Two ways to get your cards:'
     ],
     list: [
-      '<strong>Join the host\'s game</strong>: scan or type the code on the host\'s phone, like K7M2-P2. Your cards appear at once.',
+      '<strong>Join the host\'s game</strong>: scan or type the code on the host\'s phone or on your QR card, like K7M2-P2. Your cards appear at once.',
       '<strong>Pick my own cards</strong>: choose cards yourself, then show the host your share code.'
     ]
   },
@@ -247,7 +337,7 @@ caller_start: {
   player_join: {
     title: 'Join the Host\'s Game',
     body: [
-      'Scan the code on the host\'s phone, or type it here, like <strong>K7M2-P2</strong>. You get your cards at once, and AutoCheck on the host\'s phone already knows them.',
+      'Scan the code on the host\'s phone or on the QR card you were given, or type it here, like <strong>K7M2-P2</strong>. You get your cards at once, and AutoCheck on the host\'s phone already knows them.',
       'For the next game, tap your <strong>Game</strong> button and choose the number the host tells you. Your marks are kept if you go back to an earlier game.',
       'Big Card Mode needs a one-card code. Ask the host for one.'
     ]
@@ -291,7 +381,7 @@ caller_start: {
     body: [
       'Locks you to a single large card displayed in <strong>landscape orientation</strong>, making numbers easier to read — ideal for players who prefer a larger view.',
       'Only 1 card can be selected in Big Card Mode. Quick Pick 2 and 3 are disabled.',
-      'The screen switches to landscape automatically when you tap <strong>Confirm Selection</strong>.',
+      'The screen switches to landscape automatically when you tap <strong>Confirm Cards</strong>.',
       'Enable this <strong>before</strong> selecting your card.'
     ],
     image: 'big-card.png'
@@ -309,11 +399,10 @@ caller_start: {
   },
 
   player_confirm_selection: {
-    title: 'Confirm Selection',
+    title: 'Check Cards',
     body: [
-      'Locks in your chosen cards and starts your playing session.',
-      'Once confirmed, your share code is finalised and can be given to the caller.',
-      'You cannot change your cards after confirming without starting a new game.'
+      'Shows the cards you have picked, with the share code and QR code for the host to add you.',
+      'Then tap <strong>Confirm Cards</strong> to start playing. After that you need a new game to change your cards.'
     ]
   },
 
@@ -356,6 +445,16 @@ caller_start: {
       '<strong>18 or 24 cards</strong>: nine or twelve players per sheet, best for big events'
     ],
 	image: 'print-card-layout.png'
+  },
+
+  print_qr_cards: {
+    title: 'QR Cards for Phones',
+    body: [
+      'One small card for each phone player, in place of showing them a code on your screen. Every game night you can use them again.',
+      'Hand them out in any order. Players scan theirs with the phone\'s camera and get their bingo cards. You add each player with <strong>Select Cards</strong>, <strong>Scan their code</strong>, or scan one and tick the rest under <strong>Pick more QR cards</strong>.',
+      'For the next game nobody scans again: players tap their own <strong>Game</strong> button and choose game 2.',
+      'They come from the same batch as your last paper cards, so nobody gets the same card. Don\'t mix QR cards from two batches in one game.'
+    ]
   },
 
   print_how_many: {
@@ -464,7 +563,7 @@ caller_start: {
   caller_themes: {
     title: 'Themes',
     body: [
-      'The Themes section lets you change the colour scheme of the entire app.',
+      'Changes the colours of the entire app. Tap the heading to open it.',
       'Choose from the built-in presets — tap any preset to apply it instantly and see the changes live.',
       'Tap <strong>Customise Theme</strong> to expand the colour editor. Tap any colour circle to open the colour picker — the app updates live behind it as you drag. Press <strong>Cancel</strong> to revert to the previous colour or <strong>Apply</strong> to keep it.',
       'Tap <strong>Save</strong> to store your current colours as a named theme. Saved themes appear in the preset list and can be deleted with the <strong>✕</strong> button next to them.',
@@ -490,7 +589,7 @@ caller_start: {
     list: [
       '<strong>Do Not Disturb while on TV</strong> (recommended): stops notifications crackling the sound or popping up on the TV. It turns on when the board is on the TV and off again when you disconnect or leave Big Screen mode. The first time, Android opens a settings page: switch on access for BingoNingo, then come back. Your own Do Not Disturb is never turned off.',
       '<strong>HDMI / USB-C</strong>: plug the phone into the TV. Choose whether sound plays on the TV or the phone, and whether to ask first or always show the board.',
-      '<strong>Chromecast / mirroring</strong>: Big Screen mode is a full-screen board on the phone itself, for Chromecast, Smart View or screen mirroring.',
+      '<strong>Chromecast / mirroring</strong>: in the Android app, <strong>Connect to a TV</strong> opens your phone\'s cast screen. Pick your TV, then come back and open Big Screen mode: a full-screen board on the phone itself, for Chromecast, Smart View or screen mirroring.',
       '<strong>Smart TV</strong>: open <strong>bingotv.thecrazycat.com</strong> in the TV\'s web browser and type the code it shows into the box. Sound plays on the phone. The TV reconnects by itself if the connection drops.',
       '<strong>What shows on the TV</strong>: a switch for each part of the board.',
       '<strong>Event details</strong>: the venue, the prize and a countdown between games. Venue and prize show your own text; left blank they show BingoNingo and "Everyone\'s a winner!".'

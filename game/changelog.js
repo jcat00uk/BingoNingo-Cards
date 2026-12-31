@@ -1,6 +1,33 @@
 window.CHANGELOG = {
 
-  '20261229-165221': {
+  '20261231-094930': {
+    changes: [
+      { tag: 'new', text: 'Deal cards: tap ✓ to lock in tonight\'s batch code. Scan a QR card is there too, to start with your printed QR cards', editions: 'full' },
+      { tag: 'new', text: 'Start over is in the next game menu as well, and starts a new winners list. The winners so far move to Earlier games', editions: 'full' },
+      { tag: 'new', text: 'Back after a long time? Player Cards asks if you want to carry on with your last game or start again', editions: 'all' },
+      { tag: 'new', text: 'Next game: tap Same players to go straight on, with no need to open Select Cards', editions: 'full' },
+      { tag: 'fix', text: 'Hold Check Card for its tip. More buttons have a ? now, like Winners and the game number, and the tips are up to date', editions: 'full' },
+      { tag: 'update', text: 'Two players can\'t have the same initials: the app suggests others, like AN2', editions: 'full' },
+      { tag: 'update', text: 'The voice says the next win after someone wins. Turn it off with Next Win in TTS settings', editions: 'full' },
+      { tag: 'new', text: 'Quick setup: add several phone players at once. Type everyone\'s initials, then swipe through their codes. In Select Cards, under Deal cards to phones', editions: 'full' },
+      { tag: 'new', text: 'QR cards for phones, in Print Cards: small cards to hand out and use every game night. Players scan one for their bingo cards; you scan it to add them, or tick the numbers in a list', editions: 'full' },
+      { tag: 'new', text: 'Show dealt codes: see every phone player\'s code again, one after another', editions: 'full' },
+      { tag: 'new', text: 'Double tap the big number to hear it again, or the called numbers to hear the last few. Change it in TTS settings', editions: 'full' },
+      { tag: 'update', text: 'Deal cards asks clearly if some players have printed cards, and tells you if a scanned sheet is from another batch', editions: 'full' },
+      { tag: 'update', text: 'Next game: says why a player can\'t keep the same cards', editions: 'full' }
+    ]
+  },
+
+  '20261230-143855': {
+    changes: [
+      { tag: 'new', text: 'Tonight\'s winners: tap 🏆 Winners between games for everyone who has won so far. It shows on the TV too, and you can share it. Turn it off in ⚙', editions: 'full' },
+      { tag: 'new', text: 'Host guide: one page to print and keep beside you on the night. Find it in How it works and Print Cards; no internet needed', editions: 'full' },
+      { tag: 'new', text: 'TV screen: Connect to a TV, under Chromecast / mirroring in ⚙, opens your phone\'s cast screen', editions: 'full' },
+      { tag: 'fix', text: 'Picture guide: says to switch on 2 Lines when you tap Start, if you play for it', editions: 'all' }
+    ]
+  },
+
+  '20261229-165029': {
     changes: [
       { tag: 'new', text: 'How it works: watch a one-minute video, or open the picture guide', editions: 'all' },
       { tag: 'new', text: 'Print Cards: Batch code card adds a page with the batch code in a card-sized box, to laminate and keep with your cards', editions: 'full' },

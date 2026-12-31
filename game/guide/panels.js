@@ -43,12 +43,12 @@ window.GUIDE_PANELS = [
  },
  {
   "ch": "Get everyone in",
-  "alt": "The host sets up the deal, with the printed cards switch on.",
+  "alt": "The host sets up the deal, with Yes tapped for printed cards.",
   "cap": [
    [
     "h",
     "Host",
-    "Tap Bingo Caller, Select Cards, then Deal cards to phones. Playing with paper too? Switch on Some players have printed cards."
+    "Tap Bingo Caller, Select Cards, then Deal cards to phones. Playing with paper too? Tap Yes for printed cards."
    ]
   ],
   "img": "04.webp"
@@ -190,7 +190,7 @@ window.GUIDE_PANELS = [
    [
     "h",
     "Host",
-    "Tap Confirm Win, tap their card number to check it, then Confirm win. Carry on for 2 Lines and Full House."
+    "Tap Confirm Win, tap their card number to check it, then Confirm win. Carry on for Full House. Playing 2 Lines too? Switch it on when you tap Start."
    ]
   ],
   "img": "15.webp"

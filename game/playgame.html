@@ -34,7 +34,7 @@
             <a class="tut-watch-btn" href="playgame.html?tour=big">▶ Tour: Big Card Mode <small>1 min</small></a>
           </div>
       <ul>
-        <li>Tap <strong>New Game</strong>, then scan the code on the host's phone or type it (like <strong>K7M2-P2</strong>). Your cards appear at once.</li>
+        <li>Tap <strong>New Game</strong>, then scan the code on the host's phone, or on the QR card you were given, or type it (like <strong>K7M2-P2</strong>). Your cards appear at once.</li>
         <li>For the next game, tap your <strong>Game</strong> button and choose the number the host tells you. You don't need a new code.</li>
         <li><strong>Picking your own cards instead?</strong> Tap New Game and open <strong>Pick my own cards</strong>. The next tips are for that.</li>
         <li>Use the <strong>Quick Pick</strong> buttons to automatically pick 1, 2, or 3 cards. <strong>Quick Pick 2</strong> and <strong>Quick Pick 3</strong> always pick cards with no repeated numbers between them.</li>
@@ -368,6 +368,9 @@ window.addEventListener('DOMContentLoaded', function () {
   initHelpSystem([
     { id: 'newGameBtn',             key: 'player_new_game',           type: 'button' },
     { id: 'dealJoinLabel',          key: 'player_join',               type: 'label'  },
+    { id: 'confirmSelectionBtn',    key: 'player_confirm_selection',  type: 'button' },
+    { id: 'dealJoinBtn',            key: 'player_join',               type: 'button' },
+    { id: 'dealScanBtn',            key: 'player_join',               type: 'button' },
     { id: 'endGameBtn',             key: 'player_end_game',           type: 'button' },
     { id: 'qrBtn',                  key: 'player_qr_code',            type: 'button' },
     { id: 'themeBtn',               key: 'player_theme',              type: 'button' },
