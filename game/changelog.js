@@ -1,6 +1,6 @@
 window.CHANGELOG = {
 
-  '20261231-133723': {
+  '20261231-134512': {
     changes: [
       { tag: 'new', text: 'Deal cards: tap ✓ to lock in tonight\'s batch code. Scan a QR card is there too, to start with your printed QR cards', editions: 'full' },
       { tag: 'new', text: 'Start over is in the next game menu as well, and starts a new winners list. The winners so far move to Earlier games', editions: 'full' },
