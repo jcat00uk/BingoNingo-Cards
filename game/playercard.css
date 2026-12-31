@@ -1217,7 +1217,7 @@ input:disabled + .slider { opacity: 0.4; cursor: not-allowed; }
   position: absolute;
   inset: -5px;
 }
-#cancelSelectionBtn::before { inset: -14px; }
+#cancelSelectionBtn::before { inset: -14px -12px -14px -14px; }   /* right: 12px away from the edge, or the box scrolls sideways */
 
 /* QR button in top bar — same size as themeBtn */
 #qrBtn {
