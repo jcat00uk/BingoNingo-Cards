@@ -1545,3 +1545,8 @@ body.help-dots-hidden .help-dots-toggle {
   font-size: 15px;
   opacity: 1;
 }
+
+/* Web only: "This page has been updated" (end of playercard.js) */
+#updateBar { position: fixed; left: 50%; bottom: 28px; z-index: 1500; transform: translateX(-50%); width: max-content; max-width: 90vw; min-height: 52px; box-sizing: border-box; padding: 8px 20px; border: 0; border-radius: 16px; background: var(--accent-green, #22a355); color: #000; font: 14px/1.35 Arial, sans-serif; text-align: center; cursor: pointer; }
+#updateBar strong { display: block; font-size: 15px; }
+#updateBar[hidden] { display: none; }

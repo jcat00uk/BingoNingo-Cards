@@ -109,6 +109,22 @@ window.helpContent = {
     ]
   },
 
+  caller_catch_up: {
+    title: 'Catch Up',
+    body: [
+      'For players who missed some numbers. They tap <strong>i</strong> in Player Cards, then <strong>Catch up with the host</strong>, and scan this one code: every number called so far is marked on their cards.',
+      'It also tells a phone that is on the wrong game. Players on the website can scan it with their normal camera.'
+    ]
+  },
+
+  caller_late_player: {
+    title: 'Add a Late Player',
+    body: [
+      'Adds somebody who comes in after the start. <strong>Deal their cards</strong> gives them new cards; their code marks the numbers called so far as well. <strong>Scan their cards</strong> is for a QR card, a printed sheet, or cards they have picked on their phone.',
+      'A line that was already complete when they joined doesn\'t count.'
+    ]
+  },
+
   caller_deal_qr: {
     title: 'Scan a QR Card',
     body: [
@@ -230,13 +246,23 @@ window.helpContent = {
     ]
   },
 
+  caller_lingo: {
+    title: 'Bingo Lingo',
+    body: [
+      'The words that go with each number, like “Two Little Ducks”. Choose <strong>Classic</strong>, <strong>Family fun</strong>, <strong>Cheeky</strong> (adult humour), <strong>Modern</strong> or <strong>Sci-fi</strong>. <strong>Christmas</strong> joins them from 1 November to 6 January.',
+      'They show at the top of this screen and on the TV. <strong>Say them out loud</strong> is the same switch as Bingo Lingo in TTS settings.',
+      '<strong>Crowd replies</strong> are what the room shouts back, like “Quack, quack!”. They pop up a second after the words, here and on the TV, and are never spoken. Auto Call at 5 seconds or faster waits a second longer for them.',
+      '<strong>Make your own</strong>: start from a set and change the calls you like. Export a list to share it with another host, who adds it with Import.'
+    ]
+  },
+
   caller_auto_call: {
     title: 'Auto Call',
     body: [
       'When enabled, the <strong>Next</strong> button is replaced by a three-button cluster: <strong>⏪ slower</strong>, <strong>▶/⏸ play/pause</strong>, and <strong>⏩ faster</strong>.',
-      'Press <strong>▶</strong> to start. Numbers are called automatically at the chosen interval (3 s, 5 s, 10 s or 20 s). A progress bar fills across the button to show when the next number is due.',
+      'Press <strong>▶</strong> to start. Numbers are called automatically at the chosen speed, from 3 to 10 seconds. A progress bar fills across the button to show when the next number is due.',
       'Press <strong>⏸</strong> to pause — the bar freezes at its current position and the remaining time is remembered. Pressing <strong>▶</strong> again resumes from exactly where it left off.',
-      'Choose your speed in the <strong>Speed</strong> row that appears below the toggle, or use <strong>⏪ / ⏩</strong> during a game.'
+      'Set the speed with the <strong>Speed</strong> slider in <strong>Auto Call settings</strong>, or use <strong>⏪ / ⏩</strong> during a game: one second at a time.'
     ],
     list: [
       '<strong>Win detected</strong> — auto pauses and the button shows <strong>Win!</strong> with a 5-second amber countdown. Auto Call then waits: check the card with <strong>Confirm Win</strong> and press <strong>▶</strong> to carry on. With <strong>Pause on Win</strong> off in settings, it carries on by itself after the countdown, and a win that isn’t confirmed before the next number shows as missed.',

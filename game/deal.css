@@ -144,6 +144,17 @@ body.big-card-active .deal-head .deal-pill { min-height: 28px; padding: 2px 10px
 body.big-card-active .big-card-header:has(.deal-head) .card-tap-hint { right: 190px; }
 .deal-toast { position: fixed; left: 50%; bottom: 28px; z-index: 2100; transform: translateX(-50%); max-width: 90vw; box-sizing: border-box; padding: 9px 16px; border-radius: 16px; background: var(--accent-green, #22a355); color: #000; font-size: 14px; text-align: center; pointer-events: none; }
 
+/* Catch up and late players */
+.deal-box .deal-rule { padding: 8px 10px; border-left: 3px solid #ffcc00; border-radius: 6px; background: #35300f; color: #fff; text-align: left; }
+.deal-box .deal-rule.clash { border-color: #ff6b6b; background: #3a1d1d; }
+#catchUpBox { margin: 0 0 10px; }
+#catchUpBox[hidden] { display: none; }
+#catchUpBox .deal-btn { width: 100%; background: #2b6cb8; border-color: transparent; color: #fff; }
+#catchUpBox small { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; }
+@keyframes catch-fresh { 0%, 60% { background: #22a355; box-shadow: inset 0 0 0 3px #b9ffd4; } 30%, 90% { box-shadow: none; } }
+#cardsWrapper td.catch-fresh { animation: catch-fresh 1s 3; }
+@media (prefers-reduced-motion: reduce) { #cardsWrapper td.catch-fresh { animation: none; box-shadow: inset 0 0 0 3px #b9ffd4; } }
+
 /* Tonight's winners (winners.js) */
 .deal-pill[hidden], #winText[hidden] { display: none; }
 .grid-bottom-text #winnersBtn { flex: 0 1 auto; min-width: 48px; }
@@ -159,6 +170,35 @@ body.big-card-active .big-card-header:has(.deal-head) .card-tap-hint { right: 19
 .winners-who > span { display: block; overflow-wrap: anywhere; }
 .winners-who b { color: var(--text-primary); }
 .winners-calls { flex: none; color: var(--text-muted); }
+
+/* Bingo Lingo (lingo.js) */
+.lingo-row { width: 100%; min-height: 44px; gap: 10px; border: 0; border-bottom: 1px solid var(--border-subtle); background: none; font: inherit; cursor: pointer; }
+.lingo-row .settings-row-label { flex: none; }
+.lingo-row b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: normal; color: var(--text-muted); }
+body.tv-bigscreen #lingoSheet { z-index: 9500; }
+.deal-box.tall { height: 94vh; height: 94dvh; overflow: hidden; }
+.lingo-sets { display: flex; flex-direction: column; gap: 6px; flex: 0 1 auto; min-height: 150px; max-height: 348px; max-height: max(348px, calc(94dvh - 350px)); overflow-y: auto; text-align: left; }
+.lingo-sets > * { flex: none; }
+.lingo-sets h4 { margin: 6px 0 0; font-size: 13px; color: var(--text-muted); }
+.lingo-set { flex: 1; display: flex; gap: 10px; align-items: flex-start; box-sizing: border-box; min-width: 0; margin: 0; padding: 8px 10px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-cell); color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; }
+.lingo-set i { flex: none; width: 18px; height: 18px; margin-top: 1px; box-sizing: border-box; border: 2px solid var(--text-muted); border-radius: 50%; }
+.lingo-set[aria-checked="true"] { border-color: var(--accent-green, #22a355); }
+.lingo-set[aria-checked="true"] i { border: 6px solid var(--accent-green, #22a355); }
+.lingo-set strong { display: block; font-size: 15px; overflow-wrap: anywhere; }
+.lingo-set small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--text-muted); }
+.lingo-sets .lingo-import { flex: 0 0 84px; }
+.deal-input.lingo-name { font-size: 16px; text-align: left; text-transform: none; }
+.lingo-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-top: 1px solid var(--border); text-align: left; }
+.lingo-list > div { display: flex; align-items: center; gap: 10px; min-height: 34px; border-bottom: 1px solid var(--border-subtle); font-size: 14px; }
+.lingo-list b { flex: 0 0 26px; text-align: right; color: var(--text-muted); }
+.lingo-list .own span { font-weight: bold; color: #7fe0a3; }
+.lingo-list em { margin-left: auto; padding-left: 6px; font-size: 12px; font-style: normal; text-align: right; color: #ffd54a; }
+.lingo-list .two { flex: 1; min-width: 0; }
+.lingo-list input { width: 100%; min-height: 40px; margin: 3px 0; padding: 4px 8px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: 16px; }
+.lingo-list input::placeholder { color: var(--text-muted); opacity: 1; }
+.lingo-edit:focus-within::after { content: ''; display: block; height: 50vh; }   /* so the last rows can come above the keyboard too */
+.lingo-jump { display: flex; gap: 4px; }
+.lingo-jump button { flex: 1; min-height: 36px; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-cell); color: var(--text-primary); font-size: 13px; cursor: pointer; }
 
 /* the ? of the small buttons sits after the words, not on them */
 #dealGameLabel.help-available, #dealGameBtn.help-available, #winnersBtn.help-available, #startOverBtn.help-available, #clearAllCardsBtn.help-available { padding-right: 24px; }

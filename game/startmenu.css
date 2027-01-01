@@ -619,7 +619,8 @@ button:not(:disabled):active {
   line-height: 0;
 }
 
-.friends-qr img {
+.friends-qr img,
+.friends-qr svg {
   width: 180px;
   height: 180px;
   display: block;
@@ -665,6 +666,40 @@ button:not(:disabled):active {
   background: var(--btn-bg);
   border: 1px solid var(--border);
   color: var(--btn-text);
+}
+
+/* The line to the Bingo Caller app */
+.friends-host {
+  display: block;
+  width: 100%;
+  min-width: unset;
+  min-height: 44px;
+  padding: 8px 4px 0;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.friends-host span,
+.friends-host b {
+  display: block;
+}
+
+.friends-host b {
+  text-decoration: underline;
+}
+
+@media (max-height: 600px) {
+  .friends-qr img,
+  .friends-qr svg {
+    width: 160px;
+    height: 160px;
+  }
 }
 
 
